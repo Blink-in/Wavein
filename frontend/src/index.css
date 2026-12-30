@@ -25,7 +25,11 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 88px; }
-body { margin: 0; min-width: 320px; min-height: 100vh; }
+body { margin: 0; min-width: 320px; min-height: 100vh; overflow-x: hidden; }
+html, body, #root { width: 100%; max-width: 100%; }
+img, video { max-width: 100%; }
+input, select, textarea, button { max-width: 100%; }
+table { max-width: 100%; }
 button, a { -webkit-tap-highlight-color: transparent; }
 a { color: inherit; }
 img { display: block; max-width: 100%; }
@@ -186,6 +190,10 @@ button.nav-login { padding: 0; border: 0; background: transparent; cursor: point
   .customer-layout { gap: 45px; }
 }
 @media (max-width: 680px) {
+  body { overflow-x: hidden; }
+  main, section, article, aside, .overflow-x-auto { min-width: 0; max-width: 100%; }
+  .public-header, .public-nav-inner, .hero-stage, .section-container,
+  .public-footer, .footer-main, .footer-bottom { max-width: 100%; }
   .public-nav-inner { height: 68px; padding: 0 20px; }
   .brand-lockup { font-size: 21px; }
   .desktop-nav, .desktop-nav-actions { display: none; }

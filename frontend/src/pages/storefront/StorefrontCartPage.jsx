@@ -172,9 +172,9 @@ export default function StorefrontCartPage() {
               return (
                 <div
                   key={item.id}
-                  className="flex gap-4 py-5"
+                  className="grid grid-cols-[80px_minmax(0,1fr)] gap-3 py-5 sm:grid-cols-[96px_minmax(0,1fr)_auto] sm:gap-4"
                 >
-                  <div className="h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-[#F4EEF7]">
+                  <div className="h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-[#F4EEF7] sm:h-24 sm:w-24">
                     {image && (
                       <img
                         src={image}
@@ -264,7 +264,7 @@ export default function StorefrontCartPage() {
                     </div>
                   </div>
 
-                  <p className="shrink-0 text-sm font-bold text-[#2D1A38]">
+                  <p className="col-start-2 text-sm font-bold text-[#2D1A38] sm:col-start-auto sm:self-start">
                     {money(item.lineTotal, store.currency)}
                   </p>
                 </div>

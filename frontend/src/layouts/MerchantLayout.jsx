@@ -228,7 +228,7 @@ const MerchantLayout = () => {
           </Link>
         </header>
 
-        <main className="mx-auto w-full max-w-[1600px] p-5 sm:p-8">
+        <main className="mx-auto w-full max-w-[1600px] min-w-0 p-3 sm:p-8">
           <Outlet />
         </main>
       </div>

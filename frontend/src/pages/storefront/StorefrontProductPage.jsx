@@ -168,6 +168,8 @@ export default function StorefrontProductPage() {
 
     try {
       setAdding(true);
+      const sourceRect =
+        event.currentTarget.getBoundingClientRect();
 
       const { data } = await api.post(
         `/storefront/${slug}/cart/items`,
@@ -177,9 +179,6 @@ export default function StorefrontProductPage() {
           quantity,
         }
       );
-
-      const sourceRect =
-        event.currentTarget.getBoundingClientRect();
 
       window.dispatchEvent(
         new CustomEvent("wavebuy-cart-updated", {
@@ -263,7 +262,7 @@ export default function StorefrontProductPage() {
             onPointerUp={stopRotation}
             onPointerCancel={stopRotation}
             onKeyDown={rotateByKey}
-            className={`relative h-[420px] w-full touch-none overflow-hidden rounded-2xl bg-[#F0EAF2] outline-none sm:h-[560px] ${
+            className={`relative h-[360px] w-full touch-none overflow-hidden rounded-2xl bg-[#F0EAF2] outline-none sm:h-[560px] ${
               rotationImages.length > 1
                 ? isDragging
                   ? "cursor-grabbing"

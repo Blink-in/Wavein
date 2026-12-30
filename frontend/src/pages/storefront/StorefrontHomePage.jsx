@@ -78,6 +78,8 @@ export default function StorefrontHomePage() {
     }
 
     setAddingId(product._id);
+    const sourceRect =
+      event.currentTarget.getBoundingClientRect();
 
     try {
       const { data } = await api.post(
@@ -92,7 +94,7 @@ export default function StorefrontHomePage() {
         new CustomEvent("wavebuy-cart-updated", {
           detail: {
             sourceRect:
-              event.currentTarget.getBoundingClientRect(),
+              sourceRect,
             image:
               product.images?.[0] || "",
             cartCount: data.cart?.itemCount || 0,
@@ -203,7 +205,7 @@ export default function StorefrontHomePage() {
                 to={`/store/${slug}/products/${product.slug}`}
                 className="block"
               >
-                <div className="h-72 w-full bg-[#F4EEF7]">
+                <div className="h-56 w-full bg-[#F4EEF7] sm:h-72">
                   {product.images?.[0] ||
                   product.variants?.[0]?.images?.[0] ? (
                     <img

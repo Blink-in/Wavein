@@ -71,7 +71,6 @@ export default function StorefrontLayout() {
         setCartCount(event.detail.cartCount);
       }
 
-      loadCartCount();
       setCartBump(true);
       window.setTimeout(() => setCartBump(false), 420);
 

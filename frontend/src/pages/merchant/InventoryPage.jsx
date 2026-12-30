@@ -228,7 +228,7 @@ const InventoryPage = () => {
       )}
 
       <section className="overflow-hidden rounded-2xl border border-[#E7DCEC] bg-white">
-        <div className="grid grid-cols-2 divide-x divide-y divide-[#EFE7F2] sm:grid-cols-4 sm:divide-y-0">
+        <div className="grid grid-cols-1 divide-x divide-y divide-[#EFE7F2] min-[420px]:grid-cols-2 sm:grid-cols-4 sm:divide-y-0">
           {metrics.map((metric) => {
             const Icon = metric.icon;
 
