@@ -96,11 +96,11 @@ const getCustomerName = (order) =>
 
 const statusStyles = {
   pending: "bg-amber-50 text-amber-700",
-  confirmed: "bg-sky-50 text-sky-700",
-  processing: "bg-sky-50 text-sky-700",
+  confirmed: "bg-purple-50 text-purple-700",
+  processing: "bg-purple-50 text-purple-700",
   shipped: "bg-violet-50 text-violet-700",
-  delivered: "bg-emerald-50 text-emerald-700",
-  completed: "bg-emerald-50 text-emerald-700",
+  delivered: "bg-purple-50 text-purple-700",
+  completed: "bg-purple-50 text-purple-700",
   cancelled: "bg-rose-50 text-rose-700",
 };
 
@@ -111,27 +111,27 @@ const StatCard = ({
   icon: Icon,
   loading,
 }) => (
-  <div className="rounded-2xl border border-[#E3EDF5] bg-white p-5 transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_35px_rgba(21,51,74,0.06)] sm:p-6">
+  <div className="rounded-2xl border border-[#E7DCEC] bg-white p-5 transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_35px_rgba(21,51,74,0.06)] sm:p-6">
     <div className="flex items-start justify-between gap-4">
       <div>
-        <p className="text-sm font-medium text-[#7890A2]">
+        <p className="text-sm font-medium text-[#88798E]">
           {label}
         </p>
 
-        <p className="mt-3 text-2xl font-bold tracking-tight text-[#15334A]">
+        <p className="mt-3 text-2xl font-bold tracking-tight text-[#2D1A38]">
           {loading ? (
-            <span className="inline-block h-7 w-24 animate-pulse rounded-md bg-[#EAF3FA]" />
+            <span className="inline-block h-7 w-24 animate-pulse rounded-md bg-[#F0E6F4]" />
           ) : (
             value
           )}
         </p>
 
-        <p className="mt-2 text-xs text-[#91A5B5]">
+        <p className="mt-2 text-xs text-[#A596AA]">
           {description}
         </p>
       </div>
 
-      <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EAF6FF] text-[#168CD9]">
+      <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F0E6F4] text-[#76528B]">
         <Icon size={20} strokeWidth={1.9} />
       </div>
     </div>
@@ -147,24 +147,24 @@ const SetupTask = ({
 }) => (
   <Link
     to={to}
-    className="group flex items-center gap-3 rounded-xl px-3 py-3 transition hover:bg-[#F5FAFE]"
+    className="group flex items-center gap-3 rounded-xl px-3 py-3 transition hover:bg-[#F8F4FA]"
   >
     <div
       className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
         completed
-          ? "bg-[#EAF6FF] text-[#168CD9]"
-          : "bg-[#F2F6F9] text-[#8297A7]"
+          ? "bg-[#F0E6F4] text-[#76528B]"
+          : "bg-[#F2F6F9] text-[#88798E]"
       }`}
     >
       <Icon size={18} />
     </div>
 
     <div className="min-w-0 flex-1">
-      <p className="text-sm font-semibold text-[#15334A]">
+      <p className="text-sm font-semibold text-[#2D1A38]">
         {label}
       </p>
 
-      <p className="mt-0.5 text-xs text-[#91A5B5]">
+      <p className="mt-0.5 text-xs text-[#A596AA]">
         {description}
       </p>
     </div>
@@ -172,12 +172,12 @@ const SetupTask = ({
     {completed ? (
       <CheckCircle2
         size={19}
-        className="shrink-0 text-[#168CD9]"
+        className="shrink-0 text-[#76528B]"
       />
     ) : (
       <Circle
         size={19}
-        className="shrink-0 text-[#C5D4DF] transition group-hover:text-[#168CD9]"
+        className="shrink-0 text-[#D4C5DA] transition group-hover:text-[#76528B]"
       />
     )}
   </Link>
@@ -349,15 +349,15 @@ const MerchantDashboard = () => {
     <div className="space-y-8">
       <section className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
         <div>
-          <p className="text-sm font-medium text-[#168CD9]">
+          <p className="text-sm font-medium text-[#76528B]">
             YOUR BUSINESS AT A GLANCE
           </p>
 
-          <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#15334A] sm:text-[30px]">
+          <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#2D1A38] sm:text-[30px]">
             Welcome to your dashboard
           </h2>
 
-          <p className="mt-2 text-sm text-[#7890A2]">
+          <p className="mt-2 text-sm text-[#88798E]">
             Here's what's happening with {storeName}.
           </p>
         </div>
@@ -366,7 +366,7 @@ const MerchantDashboard = () => {
           type="button"
           onClick={() => fetchDashboard(true)}
           disabled={refreshing}
-          className="inline-flex items-center justify-center gap-2 self-start rounded-xl border border-[#DCEAF4] bg-white px-4 py-2.5 text-sm font-semibold text-[#42647C] transition hover:border-[#168CD9] hover:text-[#168CD9] disabled:cursor-not-allowed disabled:opacity-60 sm:self-auto"
+          className="inline-flex items-center justify-center gap-2 self-start rounded-xl border border-[#DCEAF4] bg-white px-4 py-2.5 text-sm font-semibold text-[#42647C] transition hover:border-[#76528B] hover:text-[#76528B] disabled:cursor-not-allowed disabled:opacity-60 sm:self-auto"
         >
           <RefreshCw
             size={16}
@@ -380,7 +380,7 @@ const MerchantDashboard = () => {
         <div className="flex items-start gap-3 rounded-xl border border-[#D8EAF7] bg-[#EFF8FF] p-4 text-sm text-[#42647C]">
           <AlertCircle
             size={18}
-            className="mt-0.5 shrink-0 text-[#168CD9]"
+            className="mt-0.5 shrink-0 text-[#76528B]"
           />
           <p>{error}</p>
         </div>
@@ -390,34 +390,34 @@ const MerchantDashboard = () => {
         <section className="overflow-hidden rounded-2xl border border-[#DCEAF4] bg-white">
           <div className="grid gap-8 p-6 sm:p-9 lg:grid-cols-[1fr_auto] lg:items-center">
             <div className="max-w-xl">
-              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EAF6FF] text-[#168CD9]">
+              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F0E6F4] text-[#76528B]">
                 <Store size={23} />
               </div>
 
-              <p className="text-xs font-bold tracking-[0.15em] text-[#168CD9]">
+              <p className="text-xs font-bold tracking-[0.15em] text-[#76528B]">
                 LET'S GET STARTED
               </p>
 
-              <h3 className="mt-3 text-2xl font-bold tracking-tight text-[#15334A]">
+              <h3 className="mt-3 text-2xl font-bold tracking-tight text-[#2D1A38]">
                 Create your online store
               </h3>
 
-              <p className="mt-2 text-sm leading-6 text-[#7890A2]">
+              <p className="mt-2 text-sm leading-6 text-[#88798E]">
                 Set up your business on Wavebuy, add your products
                 and start building your online storefront.
               </p>
 
               <Link
                 to="/dashboard/store-setup"
-                className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#168CD9] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#1178BD]"
+                className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#76528B] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#1178BD]"
               >
                 Set up your store
                 <ArrowRight size={17} />
               </Link>
             </div>
 
-            <div className="hidden h-40 w-40 items-center justify-center rounded-full bg-[#F2FAFF] lg:flex">
-              <div className="flex h-24 w-24 items-center justify-center rounded-3xl bg-[#DDF2FF] text-[#168CD9]">
+            <div className="hidden h-40 w-40 items-center justify-center rounded-full bg-[#F5EFF8] lg:flex">
+              <div className="flex h-24 w-24 items-center justify-center rounded-3xl bg-[#E9DCED] text-[#76528B]">
                 <ShoppingBag
                   size={43}
                   strokeWidth={1.5}
@@ -463,31 +463,31 @@ const MerchantDashboard = () => {
       </section>
 
       <section className="grid gap-6 xl:grid-cols-[1.05fr_0.95fr]">
-        <div className="rounded-2xl border border-[#E3EDF5] bg-white p-5 sm:p-6">
+        <div className="rounded-2xl border border-[#E7DCEC] bg-white p-5 sm:p-6">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <h3 className="text-base font-bold text-[#15334A]">
+              <h3 className="text-base font-bold text-[#2D1A38]">
                 Store setup
               </h3>
 
-              <p className="mt-1 text-sm text-[#91A5B5]">
+              <p className="mt-1 text-sm text-[#A596AA]">
                 Complete these steps to prepare your business.
               </p>
             </div>
 
-            <span className="rounded-full bg-[#EAF6FF] px-3 py-1 text-xs font-bold text-[#168CD9]">
+            <span className="rounded-full bg-[#F0E6F4] px-3 py-1 text-xs font-bold text-[#76528B]">
               {completedTasks}/{setupTasks.length} completed
             </span>
           </div>
 
           <div className="mt-5 h-2 overflow-hidden rounded-full bg-[#EDF3F7]">
             <div
-              className="h-full rounded-full bg-[#168CD9] transition-all duration-500"
+              className="h-full rounded-full bg-[#76528B] transition-all duration-500"
               style={{ width: `${progress}%` }}
             />
           </div>
 
-          <p className="mt-2 text-xs font-medium text-[#7890A2]">
+          <p className="mt-2 text-xs font-medium text-[#88798E]">
             {progress}% of your setup completed
           </p>
 
@@ -498,13 +498,13 @@ const MerchantDashboard = () => {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#E3EDF5] bg-white p-5 sm:p-6">
+        <div className="rounded-2xl border border-[#E7DCEC] bg-white p-5 sm:p-6">
           <div>
-            <h3 className="text-base font-bold text-[#15334A]">
+            <h3 className="text-base font-bold text-[#2D1A38]">
               Quick actions
             </h3>
 
-            <p className="mt-1 text-sm text-[#91A5B5]">
+            <p className="mt-1 text-sm text-[#A596AA]">
               Shortcuts to manage your business.
             </p>
           </div>
@@ -512,94 +512,94 @@ const MerchantDashboard = () => {
           <div className="mt-5 space-y-3">
             <Link
               to="/dashboard/products"
-              className="group flex items-center gap-4 rounded-xl border border-[#E8F0F6] p-4 transition hover:border-[#B9DDF5] hover:bg-[#F5FAFE]"
+              className="group flex items-center gap-4 rounded-xl border border-[#E8F0F6] p-4 transition hover:border-[#B9DDF5] hover:bg-[#F8F4FA]"
             >
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EAF6FF] text-[#168CD9]">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F0E6F4] text-[#76528B]">
                 <Plus size={20} />
               </div>
 
               <div className="min-w-0 flex-1">
-                <p className="text-sm font-semibold text-[#15334A]">
+                <p className="text-sm font-semibold text-[#2D1A38]">
                   Add a product
                 </p>
 
-                <p className="mt-1 text-xs text-[#91A5B5]">
+                <p className="mt-1 text-xs text-[#A596AA]">
                   Expand your product catalogue
                 </p>
               </div>
 
               <ArrowUpRight
                 size={18}
-                className="text-[#91A5B5] transition group-hover:text-[#168CD9]"
+                className="text-[#A596AA] transition group-hover:text-[#76528B]"
               />
             </Link>
 
             <Link
               to="/dashboard/orders"
-              className="group flex items-center gap-4 rounded-xl border border-[#E8F0F6] p-4 transition hover:border-[#B9DDF5] hover:bg-[#F5FAFE]"
+              className="group flex items-center gap-4 rounded-xl border border-[#E8F0F6] p-4 transition hover:border-[#B9DDF5] hover:bg-[#F8F4FA]"
             >
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EAF6FF] text-[#168CD9]">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F0E6F4] text-[#76528B]">
                 <ShoppingBag size={20} />
               </div>
 
               <div className="min-w-0 flex-1">
-                <p className="text-sm font-semibold text-[#15334A]">
+                <p className="text-sm font-semibold text-[#2D1A38]">
                   Manage orders
                 </p>
 
-                <p className="mt-1 text-xs text-[#91A5B5]">
+                <p className="mt-1 text-xs text-[#A596AA]">
                   Review and process customer orders
                 </p>
               </div>
 
               <ArrowUpRight
                 size={18}
-                className="text-[#91A5B5] transition group-hover:text-[#168CD9]"
+                className="text-[#A596AA] transition group-hover:text-[#76528B]"
               />
             </Link>
 
             <Link
               to="/dashboard/store"
-              className="group flex items-center gap-4 rounded-xl border border-[#E8F0F6] p-4 transition hover:border-[#B9DDF5] hover:bg-[#F5FAFE]"
+              className="group flex items-center gap-4 rounded-xl border border-[#E8F0F6] p-4 transition hover:border-[#B9DDF5] hover:bg-[#F8F4FA]"
             >
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EAF6FF] text-[#168CD9]">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F0E6F4] text-[#76528B]">
                 <Store size={20} />
               </div>
 
               <div className="min-w-0 flex-1">
-                <p className="text-sm font-semibold text-[#15334A]">
+                <p className="text-sm font-semibold text-[#2D1A38]">
                   Customize your store
                 </p>
 
-                <p className="mt-1 text-xs text-[#91A5B5]">
+                <p className="mt-1 text-xs text-[#A596AA]">
                   Manage your storefront information
                 </p>
               </div>
 
               <ArrowUpRight
                 size={18}
-                className="text-[#91A5B5] transition group-hover:text-[#168CD9]"
+                className="text-[#A596AA] transition group-hover:text-[#76528B]"
               />
             </Link>
           </div>
         </div>
       </section>
 
-      <section className="overflow-hidden rounded-2xl border border-[#E3EDF5] bg-white">
+      <section className="overflow-hidden rounded-2xl border border-[#E7DCEC] bg-white">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#EDF3F7] px-5 py-5 sm:px-6">
           <div>
-            <h3 className="text-base font-bold text-[#15334A]">
+            <h3 className="text-base font-bold text-[#2D1A38]">
               Recent orders
             </h3>
 
-            <p className="mt-1 text-sm text-[#91A5B5]">
+            <p className="mt-1 text-sm text-[#A596AA]">
               Keep track of your latest customer orders.
             </p>
           </div>
 
           <Link
             to="/dashboard/orders"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#168CD9] transition hover:text-[#1178BD]"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#76528B] transition hover:text-[#1178BD]"
           >
             View all
             <ArrowRight size={16} />
@@ -617,15 +617,15 @@ const MerchantDashboard = () => {
           </div>
         ) : recentOrders.length === 0 ? (
           <div className="px-5 py-14 text-center">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EAF6FF] text-[#168CD9]">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F0E6F4] text-[#76528B]">
               <ShoppingBag size={22} />
             </div>
 
-            <h4 className="mt-4 text-sm font-bold text-[#15334A]">
+            <h4 className="mt-4 text-sm font-bold text-[#2D1A38]">
               No orders yet
             </h4>
 
-            <p className="mx-auto mt-1 max-w-sm text-sm text-[#91A5B5]">
+            <p className="mx-auto mt-1 max-w-sm text-sm text-[#A596AA]">
               Your customer orders will appear here when someone
               places an order in your store.
             </p>
@@ -634,7 +634,7 @@ const MerchantDashboard = () => {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[620px] text-left">
               <thead>
-                <tr className="bg-[#F8FBFD] text-[11px] font-bold uppercase tracking-wider text-[#91A5B5]">
+                <tr className="bg-[#F8FBFD] text-[11px] font-bold uppercase tracking-wider text-[#A596AA]">
                   <th className="px-6 py-3.5">Order</th>
                   <th className="px-6 py-3.5">Customer</th>
                   <th className="px-6 py-3.5">Date</th>
@@ -654,7 +654,7 @@ const MerchantDashboard = () => {
                       key={order?._id || order?.orderNumber}
                       className="transition hover:bg-[#F8FBFD]"
                     >
-                      <td className="px-6 py-4 text-sm font-semibold text-[#168CD9]">
+                      <td className="px-6 py-4 text-sm font-semibold text-[#76528B]">
                         {order?.orderNumber ||
                           order?.reference ||
                           `#${String(order?._id || "").slice(-8)}`}
@@ -664,11 +664,11 @@ const MerchantDashboard = () => {
                         {getCustomerName(order)}
                       </td>
 
-                      <td className="px-6 py-4 text-sm text-[#7890A2]">
+                      <td className="px-6 py-4 text-sm text-[#88798E]">
                         {formatDate(order?.createdAt)}
                       </td>
 
-                      <td className="px-6 py-4 text-sm font-semibold text-[#15334A]">
+                      <td className="px-6 py-4 text-sm font-semibold text-[#2D1A38]">
                         {formatCurrency(getOrderAmount(order))}
                       </td>
 
@@ -676,7 +676,7 @@ const MerchantDashboard = () => {
                         <span
                           className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold capitalize ${
                             statusStyles[status] ||
-                            "bg-[#F0F5F8] text-[#61798B]"
+                            "bg-[#F0F5F8] text-[#67596D]"
                           }`}
                         >
                           {status}
@@ -691,7 +691,7 @@ const MerchantDashboard = () => {
         )}
       </section>
 
-      <div className="flex items-center gap-2 pb-2 text-xs text-[#91A5B5]">
+      <div className="flex items-center gap-2 pb-2 text-xs text-[#A596AA]">
         <Clock3 size={14} />
         Dashboard information is based on the latest data returned by your store.
       </div>

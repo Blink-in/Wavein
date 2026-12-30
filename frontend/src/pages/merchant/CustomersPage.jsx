@@ -107,11 +107,11 @@ const CustomersPage = () => {
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <p className="text-sm font-medium text-[#168CD9]">RELATIONSHIPS</p>
-          <h2 className="mt-1 text-2xl font-bold text-[#15334A]">
+          <p className="text-sm font-medium text-[#76528B]">RELATIONSHIPS</p>
+          <h2 className="mt-1 text-2xl font-bold text-[#2D1A38]">
             Customers
           </h2>
-          <p className="mt-1 text-sm text-[#7890A2]">
+          <p className="mt-1 text-sm text-[#88798E]">
             View customers who have placed orders in your store.
           </p>
         </div>
@@ -119,7 +119,7 @@ const CustomersPage = () => {
         <button
           type="button"
           onClick={fetchCustomers}
-          className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#DCE8F0] bg-white px-4 py-3 text-sm font-semibold text-[#42647C] hover:bg-[#F5FAFE]"
+          className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#DCE8F0] bg-white px-4 py-3 text-sm font-semibold text-[#42647C] hover:bg-[#F8F4FA]"
         >
           <RefreshCw size={17} />
           Refresh
@@ -133,11 +133,11 @@ const CustomersPage = () => {
         </div>
       )}
 
-      <div className="flex flex-col gap-3 rounded-2xl border border-[#E3EDF5] bg-white p-4 sm:flex-row sm:items-center">
+      <div className="flex flex-col gap-3 rounded-2xl border border-[#E7DCEC] bg-white p-4 sm:flex-row sm:items-center">
         <div className="relative flex-1">
           <Search
             size={18}
-            className="absolute left-3 top-1/2 -translate-y-1/2 text-[#91A5B5]"
+            className="absolute left-3 top-1/2 -translate-y-1/2 text-[#A596AA]"
           />
           <input
             value={search}
@@ -146,18 +146,18 @@ const CustomersPage = () => {
               setPage(1);
             }}
             placeholder="Search by customer name, email or phone..."
-            className="w-full rounded-xl border border-[#E3EDF5] py-3 pl-10 pr-4 text-sm outline-none focus:border-[#168CD9]"
+            className="w-full rounded-xl border border-[#E7DCEC] py-3 pl-10 pr-4 text-sm outline-none focus:border-[#76528B]"
           />
         </div>
-        <div className="rounded-xl bg-[#EAF6FF] px-4 py-3 text-sm font-semibold text-[#168CD9]">
+        <div className="rounded-xl bg-[#F0E6F4] px-4 py-3 text-sm font-semibold text-[#76528B]">
           {pagination.total} customers
         </div>
       </div>
 
-      <div className="overflow-hidden rounded-2xl border border-[#E3EDF5] bg-white">
+      <div className="overflow-hidden rounded-2xl border border-[#E7DCEC] bg-white">
         <div className="border-b border-[#EDF3F7] px-5 py-4">
-          <h3 className="font-bold text-[#15334A]">Customer directory</h3>
-          <p className="mt-1 text-xs text-[#91A5B5]">
+          <h3 className="font-bold text-[#2D1A38]">Customer directory</h3>
+          <p className="mt-1 text-xs text-[#A596AA]">
             Customers are grouped by email address.
           </p>
         </div>
@@ -173,20 +173,20 @@ const CustomersPage = () => {
           </div>
         ) : customers.length === 0 ? (
           <div className="px-5 py-16 text-center">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EAF6FF] text-[#168CD9]">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#F0E6F4] text-[#76528B]">
               <Users size={25} />
             </div>
-            <h3 className="mt-4 font-bold text-[#15334A]">
+            <h3 className="mt-4 font-bold text-[#2D1A38]">
               No customers found
             </h3>
-            <p className="mt-1 text-sm text-[#91A5B5]">
+            <p className="mt-1 text-sm text-[#A596AA]">
               Customers will appear here after they place orders.
             </p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[760px] text-left">
-              <thead className="bg-[#F8FBFD] text-[11px] font-bold uppercase tracking-wider text-[#91A5B5]">
+              <thead className="bg-[#F8FBFD] text-[11px] font-bold uppercase tracking-wider text-[#A596AA]">
                 <tr>
                   <th className="px-5 py-4">Customer</th>
                   <th className="px-5 py-4">Phone</th>
@@ -203,30 +203,30 @@ const CustomersPage = () => {
                     className="transition hover:bg-[#F8FBFD]"
                   >
                     <td className="px-5 py-4">
-                      <p className="text-sm font-semibold text-[#15334A]">
+                      <p className="text-sm font-semibold text-[#2D1A38]">
                         {customer.name}
                       </p>
-                      <p className="mt-1 text-xs text-[#91A5B5]">
+                      <p className="mt-1 text-xs text-[#A596AA]">
                         {customer.email}
                       </p>
                     </td>
-                    <td className="px-5 py-4 text-sm text-[#61798B]">
+                    <td className="px-5 py-4 text-sm text-[#67596D]">
                       {customer.phone || "Not provided"}
                     </td>
-                    <td className="px-5 py-4 text-sm font-semibold text-[#15334A]">
+                    <td className="px-5 py-4 text-sm font-semibold text-[#2D1A38]">
                       {customer.ordersCount}
                     </td>
-                    <td className="px-5 py-4 text-sm font-semibold text-[#15334A]">
+                    <td className="px-5 py-4 text-sm font-semibold text-[#2D1A38]">
                       {currency(customer.totalSpent)}
                     </td>
-                    <td className="px-5 py-4 text-sm text-[#7890A2]">
+                    <td className="px-5 py-4 text-sm text-[#88798E]">
                       {dateTime(customer.lastOrderAt)}
                     </td>
                     <td className="px-5 py-4 text-right">
                       <button
                         type="button"
                         onClick={() => openCustomer(customer)}
-                        className="text-sm font-semibold text-[#168CD9] hover:text-[#1178BD]"
+                        className="text-sm font-semibold text-[#76528B] hover:text-[#1178BD]"
                       >
                         View
                       </button>
@@ -239,7 +239,7 @@ const CustomersPage = () => {
         )}
 
         <div className="flex items-center justify-between border-t border-[#EDF3F7] px-5 py-4">
-          <p className="text-xs text-[#91A5B5]">
+          <p className="text-xs text-[#A596AA]">
             Page {page} of {pagination.totalPages}
           </p>
           <div className="flex gap-2">
@@ -247,7 +247,7 @@ const CustomersPage = () => {
               type="button"
               disabled={page <= 1}
               onClick={() => setPage((current) => current - 1)}
-              className="rounded-lg border border-[#E3EDF5] p-2 text-[#42647C] hover:bg-[#F5FAFE] disabled:opacity-40"
+              className="rounded-lg border border-[#E7DCEC] p-2 text-[#42647C] hover:bg-[#F8F4FA] disabled:opacity-40"
               aria-label="Previous page"
             >
               <ChevronLeft size={17} />
@@ -256,7 +256,7 @@ const CustomersPage = () => {
               type="button"
               disabled={page >= pagination.totalPages}
               onClick={() => setPage((current) => current + 1)}
-              className="rounded-lg border border-[#E3EDF5] p-2 text-[#42647C] hover:bg-[#F5FAFE] disabled:opacity-40"
+              className="rounded-lg border border-[#E7DCEC] p-2 text-[#42647C] hover:bg-[#F8F4FA] disabled:opacity-40"
               aria-label="Next page"
             >
               <ChevronRight size={17} />
@@ -266,7 +266,7 @@ const CustomersPage = () => {
       </div>
 
       {(selectedCustomer || detailLoading) && (
-        <div className="fixed inset-0 z-[70] flex justify-end bg-[#102B40]/45 backdrop-blur-sm">
+        <div className="fixed inset-0 z-[70] flex justify-end bg-[#24152D]/45 backdrop-blur-sm">
           <button
             type="button"
             onClick={closeCustomer}
@@ -275,19 +275,19 @@ const CustomersPage = () => {
           />
 
           <aside className="relative h-full w-full max-w-xl overflow-y-auto bg-white shadow-2xl">
-            <div className="sticky top-0 flex items-center justify-between border-b border-[#EAF1F7] bg-white px-6 py-5">
+            <div className="sticky top-0 flex items-center justify-between border-b border-[#EFE7F2] bg-white px-6 py-5">
               <div>
-                <p className="text-xs font-medium text-[#168CD9]">
+                <p className="text-xs font-medium text-[#76528B]">
                   CUSTOMER PROFILE
                 </p>
-                <h3 className="mt-1 text-lg font-bold text-[#15334A]">
+                <h3 className="mt-1 text-lg font-bold text-[#2D1A38]">
                   {selectedCustomer?.name || "Loading customer..."}
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={closeCustomer}
-                className="rounded-lg p-2 text-[#7890A2] hover:bg-[#F2FAFF]"
+                className="rounded-lg p-2 text-[#88798E] hover:bg-[#F5EFF8]"
                 aria-label="Close customer details"
               >
                 <X size={20} />
@@ -301,76 +301,76 @@ const CustomersPage = () => {
               </div>
             ) : selectedCustomer && (
               <div className="space-y-6 p-6">
-                <div className="rounded-2xl bg-[#F5FAFE] p-5">
-                  <h4 className="text-lg font-bold text-[#15334A]">
+                <div className="rounded-2xl bg-[#F8F4FA] p-5">
+                  <h4 className="text-lg font-bold text-[#2D1A38]">
                     {selectedCustomer.name}
                   </h4>
-                  <div className="mt-4 space-y-3 text-sm text-[#61798B]">
+                  <div className="mt-4 space-y-3 text-sm text-[#67596D]">
                     <p className="flex items-center gap-2 break-all">
-                      <Mail size={16} className="shrink-0 text-[#168CD9]" />
+                      <Mail size={16} className="shrink-0 text-[#76528B]" />
                       {selectedCustomer.email}
                     </p>
                     <p className="flex items-center gap-2">
-                      <Phone size={16} className="shrink-0 text-[#168CD9]" />
+                      <Phone size={16} className="shrink-0 text-[#76528B]" />
                       {selectedCustomer.phone || "No phone number"}
                     </p>
                     <p className="flex items-center gap-2">
-                      <CalendarDays size={16} className="shrink-0 text-[#168CD9]" />
+                      <CalendarDays size={16} className="shrink-0 text-[#76528B]" />
                       Last order: {dateTime(selectedCustomer.lastOrderAt)}
                     </p>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">
-                  <div className="rounded-xl border border-[#E3EDF5] p-4">
-                    <ShoppingBag size={19} className="text-[#168CD9]" />
-                    <p className="mt-3 text-xl font-bold text-[#15334A]">
+                  <div className="rounded-xl border border-[#E7DCEC] p-4">
+                    <ShoppingBag size={19} className="text-[#76528B]" />
+                    <p className="mt-3 text-xl font-bold text-[#2D1A38]">
                       {selectedCustomer.ordersCount}
                     </p>
-                    <p className="mt-1 text-xs text-[#91A5B5]">
+                    <p className="mt-1 text-xs text-[#A596AA]">
                       Total orders
                     </p>
                   </div>
-                  <div className="rounded-xl border border-[#E3EDF5] p-4">
-                    <Wallet size={19} className="text-[#168CD9]" />
-                    <p className="mt-3 text-lg font-bold text-[#15334A]">
+                  <div className="rounded-xl border border-[#E7DCEC] p-4">
+                    <Wallet size={19} className="text-[#76528B]" />
+                    <p className="mt-3 text-lg font-bold text-[#2D1A38]">
                       {currency(selectedCustomer.totalSpent)}
                     </p>
-                    <p className="mt-1 text-xs text-[#91A5B5]">
+                    <p className="mt-1 text-xs text-[#A596AA]">
                       Paid total
                     </p>
                   </div>
                 </div>
 
                 <section>
-                  <h4 className="mb-3 text-sm font-bold text-[#15334A]">
+                  <h4 className="mb-3 text-sm font-bold text-[#2D1A38]">
                     Order history
                   </h4>
 
                   {customerOrders.length === 0 ? (
-                    <p className="rounded-xl bg-[#F5FAFE] p-4 text-sm text-[#91A5B5]">
+                    <p className="rounded-xl bg-[#F8F4FA] p-4 text-sm text-[#A596AA]">
                       No orders found.
                     </p>
                   ) : (
-                    <div className="divide-y divide-[#EDF3F7] rounded-xl border border-[#E3EDF5] px-4">
+                    <div className="divide-y divide-[#EDF3F7] rounded-xl border border-[#E7DCEC] px-4">
                       {customerOrders.map((order) => (
                         <div
                           key={order._id}
                           className="flex items-center justify-between gap-3 py-4"
                         >
                           <div className="min-w-0">
-                            <p className="truncate text-sm font-semibold text-[#168CD9]">
+                            <p className="truncate text-sm font-semibold text-[#76528B]">
                               {order.orderNumber}
                             </p>
-                            <p className="mt-1 text-xs capitalize text-[#91A5B5]">
+                            <p className="mt-1 text-xs capitalize text-[#A596AA]">
                               {order.orderStatus} · {dateTime(order.createdAt)}
                             </p>
                           </div>
                           <div className="shrink-0 text-right">
-                            <p className="text-sm font-bold text-[#15334A]">
+                            <p className="text-sm font-bold text-[#2D1A38]">
                               {currency(order.total, order.currency)}
                             </p>
-                            <p className="mt-1 text-xs capitalize text-[#91A5B5]">
+                            <p className="mt-1 text-xs capitalize text-[#A596AA]">
                               {order.paymentStatus}
                             </p>
                           </div>

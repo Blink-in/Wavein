@@ -26,6 +26,7 @@ const getPagination = (req) => {
   };
 };
 
+
 export const getMyOrders = async (req, res) => {
   try {
     const { page, limit, skip } = getPagination(req);
@@ -62,6 +63,8 @@ export const getMyOrders = async (req, res) => {
     });
   }
 };
+const escapeRegex = (value) =>
+  value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 export const getMerchantOrders = async (req, res) => {
   try {
@@ -80,31 +83,66 @@ export const getMerchantOrders = async (req, res) => {
       store: store._id,
     };
 
-    if (req.query.status) {
-      const allowedStatuses = [
-        "pending",
-        "confirmed",
-        "processing",
-        "shipped",
-        "delivered",
-        "cancelled",
-      ];
+    const allowedStatuses = [
+      "pending",
+      "confirmed",
+      "processing",
+      "shipped",
+      "delivered",
+      "cancelled",
+    ];
 
-      if (!allowedStatuses.includes(req.query.status)) {
+    const allowedPaymentStatuses = [
+      "pending",
+      "paid",
+      "failed",
+      "refunded",
+    ];
+
+    const status = String(req.query.status || "").trim();
+    const paymentStatus = String(req.query.paymentStatus || "").trim();
+    const search = String(req.query.search || "").trim().slice(0, 100);
+
+    if (status) {
+      if (!allowedStatuses.includes(status)) {
         return res.status(400).json({
           success: false,
           message: "Invalid order status filter",
         });
       }
 
-      filter.orderStatus = req.query.status;
+      filter.orderStatus = status;
+    }
+
+    if (paymentStatus) {
+      if (!allowedPaymentStatuses.includes(paymentStatus)) {
+        return res.status(400).json({
+          success: false,
+          message: "Invalid payment status filter",
+        });
+      }
+
+      filter.paymentStatus = paymentStatus;
+    }
+
+    if (search) {
+      const searchRegex = new RegExp(escapeRegex(search), "i");
+
+      filter.$or = [
+        { orderNumber: searchRegex },
+        { "customer.name": searchRegex },
+        { "customer.email": searchRegex },
+        { "customer.phone": searchRegex },
+      ];
     }
 
     const [orders, total] = await Promise.all([
       Order.find(filter)
         .sort({ createdAt: -1 })
         .skip(skip)
-        .limit(limit),
+        .limit(limit)
+        .lean(),
+
       Order.countDocuments(filter),
     ]);
 
@@ -127,6 +165,7 @@ export const getMerchantOrders = async (req, res) => {
     });
   }
 };
+
 
 export const getMerchantOrder = async (req, res) => {
   try {

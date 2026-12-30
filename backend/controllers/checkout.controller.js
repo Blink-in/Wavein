@@ -6,27 +6,23 @@ import Order from "../models/orderModel.js";
 
 const GUEST_COOKIE_NAME = "wavebuy_guest_cart";
 
-const hashToken = (token) => {
-  return crypto.createHash("sha256").update(token).digest("hex");
-};
+const hashToken = (token) =>
+  crypto.createHash("sha256").update(token).digest("hex");
 
-const createTrackingToken = () => {
-  return crypto.randomBytes(32).toString("hex");
-};
+const createTrackingToken = () =>
+  crypto.randomBytes(32).toString("hex");
 
-const createOrderNumber = () => {
-  return `WB-${Date.now()}-${crypto.randomBytes(3).toString("hex").toUpperCase()}`;
-};
+const createOrderNumber = () =>
+  `WB-${Date.now()}-${crypto.randomBytes(3).toString("hex").toUpperCase()}`;
 
 const normalize = (value) => value.trim().toLowerCase();
 
-const isValidEmail = (email) => {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-};
+const isValidEmail = (email) =>
+  /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
 export const createCheckout = async (req, res) => {
   try {
-const { customer, shippingAddress, deliveryZoneId } = req.body || {};
+    const { customer, shippingAddress, deliveryZoneId } = req.body || {};
 
     if (!customer || typeof customer !== "object") {
       return res.status(400).json({
@@ -42,9 +38,7 @@ const { customer, shippingAddress, deliveryZoneId } = req.body || {};
       });
     }
 
-    const requiredCustomerFields = ["name", "email", "phone"];
-
-    for (const field of requiredCustomerFields) {
+    for (const field of ["name", "email", "phone"]) {
       if (
         typeof customer[field] !== "string" ||
         !customer[field].trim()
@@ -63,7 +57,7 @@ const { customer, shippingAddress, deliveryZoneId } = req.body || {};
       });
     }
 
-    const requiredAddressFields = [
+    const addressFields = [
       "fullName",
       "phone",
       "addressLine1",
@@ -72,7 +66,7 @@ const { customer, shippingAddress, deliveryZoneId } = req.body || {};
       "country",
     ];
 
-    for (const field of requiredAddressFields) {
+    for (const field of addressFields) {
       if (
         typeof shippingAddress[field] !== "string" ||
         !shippingAddress[field].trim()
@@ -131,7 +125,7 @@ const { customer, shippingAddress, deliveryZoneId } = req.body || {};
 
     const cart = await Cart.findOne(cartFilter).populate({
       path: "items.product",
-      select: "name slug price images sku stockQuantity status store",
+      select: "name slug price images sku stockQuantity status store variants",
     });
 
     if (!cart || cart.items.length === 0) {
@@ -198,22 +192,43 @@ const { customer, shippingAddress, deliveryZoneId } = req.body || {};
         });
       }
 
-      if (product.stockQuantity < item.quantity) {
+      const hasVariants = product.variants?.length > 0;
+      const variant = hasVariants
+        ? product.variants.id(item.variantId)
+        : null;
+
+      if (hasVariants && !variant) {
         return res.status(409).json({
           success: false,
-          message: `${product.name} does not have enough stock for your requested quantity`,
+          message: `${product.name}: the selected colour is no longer available`,
+        });
+      }
+
+      const stock = variant
+        ? variant.stockQuantity
+        : product.stockQuantity;
+
+      if (stock < item.quantity) {
+        return res.status(409).json({
+          success: false,
+          message: `${product.name} does not have enough stock`,
         });
       }
 
       const lineTotal = product.price * item.quantity;
-
       subtotal += lineTotal;
 
       orderItems.push({
         product: product._id,
+        variantId: variant?._id || null,
+        variantColour: variant?.colour || "",
+        variantColourCode: variant?.colourCode || "",
         name: product.name,
-        sku: product.sku || "",
-        image: product.images?.[0] || "",
+        sku: variant?.sku || product.sku || "",
+        image:
+          variant?.images?.[0] ||
+          product.images?.[0] ||
+          "",
         price: product.price,
         quantity: item.quantity,
         lineTotal,
@@ -222,7 +237,6 @@ const { customer, shippingAddress, deliveryZoneId } = req.body || {};
 
     const deliveryFee = deliveryZone.fee;
     const total = subtotal + deliveryFee;
-
     const trackingToken = createTrackingToken();
 
     const order = await Order.create({

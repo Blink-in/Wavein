@@ -1,5 +1,4 @@
 import express from "express";
-
 import {
   createProduct,
   getProducts,
@@ -7,6 +6,7 @@ import {
   updateProduct,
   deleteProduct,
   updateProductStock,
+  getInventory,
 } from "../controllers/product.controller.js";
 
 import { protect } from "../middleware/auth.middleware.js";
@@ -18,8 +18,10 @@ router.use(protect);
 router.route("/")
   .post(createProduct)
   .get(getProducts);
+  router.get("/inventory", getInventory);
 
 router.patch("/:productId/stock", updateProductStock);
+
 
 router.route("/:productId")
   .get(getProduct)

@@ -1,7 +1,5 @@
-
 import crypto from "crypto";
 import mongoose from "mongoose";
-
 import Store from "../models/storeModel.js";
 import Order from "../models/orderModel.js";
 import Payment from "../models/paymentModel.js";
@@ -10,8 +8,20 @@ import StorePaymentConfig from "../models/storePaymentConfigModel.js";
 
 const PAYSTACK_BASE_URL = "https://api.paystack.co";
 
-const paystackRequest = async (endpoint, options = {}) => {
+const getPaystackTestSecretKey = () => {
   const secretKey = process.env.PAYSTACK_SECRET_KEY;
+
+  if (!secretKey || !secretKey.startsWith("sk_test_")) {
+    throw new Error(
+      "Wavebuy is restricted to Paystack test mode. Configure a valid sk_test_ secret key."
+    );
+  }
+
+  return secretKey;
+};
+
+const paystackRequest = async (endpoint, options = {}) => {
+const secretKey = getPaystackTestSecretKey();
 
   if (!secretKey) {
     throw new Error("Paystack secret key is not configured");
@@ -370,6 +380,23 @@ export const initializePaystackPayment = async (req, res) => {
     });
 
     try {
+      const store = await Store.findById(order.store).select("slug");
+
+      if (!store) {
+        throw new Error("Store not found for this order");
+      }
+
+      if (!process.env.CLIENT_URL) {
+        throw new Error("CLIENT_URL is required for the payment callback");
+      }
+
+      const callbackUrl = new URL(
+        `/store/${store.slug}/payment/return`,
+        process.env.CLIENT_URL
+      );
+
+      callbackUrl.searchParams.set("trackingToken", trackingToken);
+
       const paystackData = await paystackRequest(
         "/transaction/initialize",
         {
@@ -379,7 +406,7 @@ export const initializePaystackPayment = async (req, res) => {
             amount: String(amountMinor),
             currency: "NGN",
             reference,
-            callback_url: process.env.PAYSTACK_CALLBACK_URL,
+            callback_url: callbackUrl.toString(),
             subaccount: config.subaccountCode,
             bearer: process.env.PAYSTACK_FEE_BEARER || "account",
             metadata: JSON.stringify({
@@ -477,20 +504,51 @@ const applySuccessfulPayment = async (reference, gatewayData) => {
       }
 
       for (const item of order.items) {
-        const updatedProduct = await Product.findOneAndUpdate(
-          {
-            _id: item.product,
-            store: order.store,
-            stockQuantity: { $gte: item.quantity },
-          },
-          {
-            $inc: { stockQuantity: -item.quantity },
-          },
-          {
-            new: true,
-            session,
-          }
-        );
+        let updatedProduct;
+
+        if (item.variantId) {
+          updatedProduct = await Product.findOneAndUpdate(
+            {
+              _id: item.product,
+              store: order.store,
+              variants: {
+                $elemMatch: {
+                  _id: item.variantId,
+                  stockQuantity: { $gte: item.quantity },
+                },
+              },
+              stockQuantity: { $gte: item.quantity },
+            },
+            {
+              $inc: {
+                "variants.$.stockQuantity": -item.quantity,
+                stockQuantity: -item.quantity,
+              },
+            },
+            {
+              new: true,
+              session,
+            }
+          );
+        } else {
+          updatedProduct = await Product.findOneAndUpdate(
+            {
+              _id: item.product,
+              store: order.store,
+              stockQuantity: { $gte: item.quantity },
+              variants: { $size: 0 },
+            },
+            {
+              $inc: {
+                stockQuantity: -item.quantity,
+              },
+            },
+            {
+              new: true,
+              session,
+            }
+          );
+        }
 
         if (!updatedProduct) {
           throw new Error("INVENTORY_SHORTAGE");
@@ -797,6 +855,12 @@ const verifyWebhookSignature = (req) => {
 
 export const handlePaystackWebhook = async (req, res) => {
   try {
+        if (!process.env.PAYSTACK_SECRET_KEY?.startsWith("sk_test_")) {
+      return res.status(503).json({
+        success: false,
+        message: "Paystack webhook is disabled outside test mode.",
+      });
+    }
     if (!verifyWebhookSignature(req)) {
       return res.status(401).json({
         success: false,

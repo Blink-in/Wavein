@@ -15,6 +15,10 @@ import orderRoutes from "./routes/order.routes.js";
 import paymentRoutes from "./routes/payment.routes.js";
 import { handlePaystackWebhook } from "./controllers/payment.controller.js";
 import customerRoutes from "./routes/customer.routes.js";
+import path from "path";
+import { fileURLToPath } from "url";
+import productUploadRoutes from "./routes/productUpload.routes.js";
+import productVariantRoutes from "./routes/productVariant.routes.js";
 
 import { connectDB } from "./config/db.js";
 import {notFound} from "./middleware/notFound.middleware.js";
@@ -23,6 +27,10 @@ import {errorHandler} from "./middleware/error.middleware.js";
 dotenv.config();
 
 const app = express();
+const currentDirectory = path.dirname(fileURLToPath(import.meta.url));
+const uploadsDirectory = path.join(currentDirectory, "uploads");
+
+app.use("/uploads", express.static(uploadsDirectory));
 const PORT = process.env.PORT || 5000;
 const isProduction = process.env.NODE_ENV === "production";
 
@@ -84,6 +92,9 @@ app.use("/api/auth", authRoutes);
 app.use("/api/stores", storeRoutes);
 app.use("/api/categories", categoryRoutes);
 app.use("/api/products", productRoutes);
+app.use("/api/products", productUploadRoutes);
+app.use("/api/products", productVariantRoutes);
+
 app.use("/api/storefront", storefrontRoutes);
 app.use("/api/storefront", cartRoutes);
 app.use("/api/delivery", deliveryRoutes);

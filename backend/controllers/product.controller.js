@@ -1,5 +1,4 @@
 import mongoose from "mongoose";
-
 import Product from "../models/productModel.js";
 import Category from "../models/categoryModel.js";
 import Store from "../models/storeModel.js";
@@ -705,6 +704,180 @@ export const deleteProduct = async (req, res) => {
     return res.status(500).json({
       success: false,
       message: "Failed to delete product",
+    });
+  }
+};
+export const getInventory = async (req, res) => {
+  try {
+    const store = await getMerchantStore(req.user._id);
+
+    if (!store) {
+      return res.status(404).json({
+        success: false,
+        message: "Store not found",
+      });
+    }
+
+    const page = Number(req.query.page || 1);
+    const limit = Number(req.query.limit || 10);
+    const threshold = Number(req.query.lowStockThreshold || 5);
+    const search = String(req.query.search || "").trim();
+    const stockStatus = String(req.query.stockStatus || "all");
+
+    if (
+      !Number.isInteger(page) ||
+      page < 1 ||
+      !Number.isInteger(limit) ||
+      limit < 1 ||
+      limit > 100
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid pagination values",
+      });
+    }
+
+    if (
+      !Number.isInteger(threshold) ||
+      threshold < 1 ||
+      threshold > 1000
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "Low-stock threshold must be between 1 and 1000",
+      });
+    }
+
+    if (!["all", "in_stock", "low_stock", "out_of_stock"].includes(stockStatus)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid stock status filter",
+      });
+    }
+
+    const filter = {
+      store: store._id,
+    };
+
+    if (search) {
+      filter.$or = [
+        {
+          name: {
+            $regex: search.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
+            $options: "i",
+          },
+        },
+        {
+          sku: {
+            $regex: search.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
+            $options: "i",
+          },
+        },
+      ];
+    }
+
+    if (stockStatus === "in_stock") {
+      filter.stockQuantity = { $gt: threshold };
+    }
+
+    if (stockStatus === "low_stock") {
+      filter.stockQuantity = {
+        $gt: 0,
+        $lte: threshold,
+      };
+    }
+
+    if (stockStatus === "out_of_stock") {
+      filter.stockQuantity = 0;
+    }
+
+    const [products, totalProducts, summaryResult] = await Promise.all([
+      Product.find(filter)
+        .sort({ stockQuantity: 1, updatedAt: -1 })
+        .skip((page - 1) * limit)
+        .limit(limit),
+
+      Product.countDocuments(filter),
+
+      Product.aggregate([
+        {
+          $match: {
+            store: store._id,
+          },
+        },
+        {
+          $group: {
+            _id: null,
+            totalProducts: { $sum: 1 },
+            totalUnits: { $sum: "$stockQuantity" },
+            inStock: {
+              $sum: {
+                $cond: [
+                  { $gt: ["$stockQuantity", threshold] },
+                  1,
+                  0,
+                ],
+              },
+            },
+            lowStock: {
+              $sum: {
+                $cond: [
+                  {
+                    $and: [
+                      { $gt: ["$stockQuantity", 0] },
+                      { $lte: ["$stockQuantity", threshold] },
+                    ],
+                  },
+                  1,
+                  0,
+                ],
+              },
+            },
+            outOfStock: {
+              $sum: {
+                $cond: [
+                  { $eq: ["$stockQuantity", 0] },
+                  1,
+                  0,
+                ],
+              },
+            },
+          },
+        },
+      ]),
+    ]);
+
+    const summary = summaryResult[0] || {
+      totalProducts: 0,
+      totalUnits: 0,
+      inStock: 0,
+      lowStock: 0,
+      outOfStock: 0,
+    };
+
+    return res.status(200).json({
+      success: true,
+      products: products.map(getProductResponse),
+      summary: {
+        totalProducts: summary.totalProducts,
+        totalUnits: summary.totalUnits,
+        inStock: summary.inStock,
+        lowStock: summary.lowStock,
+        outOfStock: summary.outOfStock,
+      },
+      pagination: {
+        currentPage: page,
+        totalPages: Math.ceil(totalProducts / limit),
+        totalProducts,
+        limit,
+      },
+    });
+  } catch (error) {
+    console.error("Get inventory error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Failed to retrieve inventory",
     });
   }
 };

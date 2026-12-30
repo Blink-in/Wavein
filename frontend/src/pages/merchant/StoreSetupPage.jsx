@@ -1,8 +1,9 @@
 
 import { useState } from "react";
 import axios from "axios";
+import AsyncActionButton from "../../components/common/AsyncActionButton";
 import { useNavigate } from "react-router-dom";
-import { Store, ArrowRight, LoaderCircle } from "lucide-react";
+import { Store, ArrowRight } from "lucide-react";
 
 const API_BASE_URL = (
   import.meta.env.VITE_API_URL || "http://localhost:5000"
@@ -78,7 +79,7 @@ export default function StoreSetupPage() {
   return (
     <div className="mx-auto max-w-3xl space-y-8">
       <div>
-        <p className="text-sm font-semibold uppercase tracking-wider text-emerald-700">
+        <p className="text-sm font-semibold uppercase tracking-wider text-purple-700">
           Store onboarding
         </p>
 
@@ -97,7 +98,7 @@ export default function StoreSetupPage() {
         className="space-y-7 rounded-xl border border-slate-200 bg-white p-5 sm:p-8"
       >
         <div className="flex items-center gap-3 border-b border-slate-100 pb-5">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-purple-50 text-purple-700">
             <Store size={21} />
           </div>
 
@@ -122,7 +123,7 @@ export default function StoreSetupPage() {
             required
             maxLength={100}
             placeholder="e.g. Urban Collections"
-            className="w-full rounded-lg border border-slate-200 px-4 py-3 text-sm outline-none transition focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100"
+            className="w-full rounded-lg border border-slate-200 px-4 py-3 text-sm outline-none transition focus:border-purple-600 focus:ring-2 focus:ring-purple-100"
           />
         </div>
 
@@ -137,7 +138,7 @@ export default function StoreSetupPage() {
             rows={4}
             maxLength={1000}
             placeholder="Tell customers what your business offers..."
-            className="w-full resize-y rounded-lg border border-slate-200 px-4 py-3 text-sm outline-none transition focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100"
+            className="w-full resize-y rounded-lg border border-slate-200 px-4 py-3 text-sm outline-none transition focus:border-purple-600 focus:ring-2 focus:ring-purple-100"
           />
           <p className="text-right text-xs text-slate-400">
             {form.description.length}/1000
@@ -165,7 +166,7 @@ export default function StoreSetupPage() {
               onChange={handleChange}
               required
               placeholder="business@example.com"
-              className="w-full rounded-lg border border-slate-200 px-4 py-3 text-sm outline-none transition focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100"
+              className="w-full rounded-lg border border-slate-200 px-4 py-3 text-sm outline-none transition focus:border-purple-600 focus:ring-2 focus:ring-purple-100"
             />
           </div>
 
@@ -179,7 +180,7 @@ export default function StoreSetupPage() {
               value={form.phone}
               onChange={handleChange}
               placeholder="+234..."
-              className="w-full rounded-lg border border-slate-200 px-4 py-3 text-sm outline-none transition focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100"
+              className="w-full rounded-lg border border-slate-200 px-4 py-3 text-sm outline-none transition focus:border-purple-600 focus:ring-2 focus:ring-purple-100"
             />
           </div>
         </div>
@@ -194,7 +195,7 @@ export default function StoreSetupPage() {
             onChange={handleChange}
             rows={2}
             placeholder="Your business location"
-            className="w-full resize-y rounded-lg border border-slate-200 px-4 py-3 text-sm outline-none transition focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100"
+            className="w-full resize-y rounded-lg border border-slate-200 px-4 py-3 text-sm outline-none transition focus:border-purple-600 focus:ring-2 focus:ring-purple-100"
           />
         </div>
 
@@ -209,23 +210,18 @@ export default function StoreSetupPage() {
             Currency: Nigerian Naira (NGN)
           </p>
 
-          <button
+          <AsyncActionButton
             type="submit"
             disabled={loading}
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-700 px-6 py-3 text-sm font-semibold text-white transition hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-60"
+            status={loading ? "loading" : error ? "error" : "idle"}
+            idleLabel="Create my store"
+            loadingLabel="Creating store..."
+            errorLabel="Try again"
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-purple-700 px-6 py-3 text-sm font-semibold text-white transition hover:bg-purple-800 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {loading ? (
-              <>
-                <LoaderCircle size={17} className="animate-spin" />
-                Creating store...
-              </>
-            ) : (
-              <>
-                Create my store
-                <ArrowRight size={17} />
-              </>
-            )}
-          </button>
+            Create my store
+            <ArrowRight size={17} />
+          </AsyncActionButton>
         </div>
       </form>
     </div>

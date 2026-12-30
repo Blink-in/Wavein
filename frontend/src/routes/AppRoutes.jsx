@@ -1,44 +1,66 @@
-import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Link,
+  Navigate,
+} from "react-router-dom";
+
 import ProtectedRoute from "./ProtectedRoute";
 import GuestRoute from "./GuestRoute";
 import PublicLayout from "../layouts/PublicLayout";
 import MerchantLayout from "../layouts/MerchantLayout";
+import StorefrontLayout from "../layouts/StorefrontLayout";
 import HomePage from "../pages/public/HomePage";
 import LoginPage from "../pages/auth/LoginPage";
 import RegisterPage from "../pages/auth/RegisterPage";
-import ProductsPage from "../pages/merchant/ProductsPage";
-import OrdersPage from "../pages/merchant/OrdersPage";
-import CustomersPage from "../pages/merchant/CustomersPage";
 
 import MerchantDashboard from "../pages/merchant/MerchantDashboard";
 import StoreSetupPage from "../pages/merchant/StoreSetupPage";
+import StoreSettingsPage from "../pages/merchant/StoreSettingsPage";
+import ProductsPage from "../pages/merchant/ProductsPage";
+import CategoriesPage from "../pages/merchant/CategoriesPage";
+import OrdersPage from "../pages/merchant/OrdersPage";
+import CustomersPage from "../pages/merchant/CustomersPage";
+import DeliveryPage from "../pages/merchant/DeliveryPage";
+import PaymentsPage from "../pages/merchant/PaymentsPage";
+import AnalyticsPage from "../pages/merchant/AnalyticsPage";
+import InventoryPage from "../pages/merchant/InventoryPage";
+
+import StorefrontHomePage from "../pages/storefront/StorefrontHomePage";
+import StorefrontProductPage from "../pages/storefront/StorefrontProductPage";
+import StorefrontCartPage from "../pages/storefront/StorefrontCartPage";
+import StorefrontCheckoutPage from "../pages/storefront/StorefrontCheckoutPage";
+import StorefrontPaymentReturnPage from "../pages/storefront/StorefrontPaymentReturnPage";
 
 const AdminPage = () => (
-  <div className="min-h-screen bg-[#F5FAFE] p-8">
-    <h1 className="text-3xl font-bold text-[#15334A]">
+  <div className="min-h-screen bg-[#F8F4FA] p-8">
+    <h1 className="text-3xl font-bold text-[#2D1A38]">
       Platform Administration
     </h1>
   </div>
 );
 
 const NotFoundPage = () => (
-  <div className="flex min-h-screen flex-col items-center justify-center bg-[#F5FAFE]">
-    <h1 className="text-5xl font-bold text-sky-500">404</h1>
+  <div className="flex min-h-screen flex-col items-center justify-center bg-[#F8F4FA]">
+    <h1 className="text-5xl font-bold text-[#76528B]">
+      404
+    </h1>
 
-    <p className="mt-3 text-slate-500">
+    <p className="mt-3 text-[#88798E]">
       Page not found.
     </p>
 
     <Link
       to="/"
-      className="mt-5 font-semibold text-sky-600"
+      className="mt-5 font-semibold text-[#76528B]"
     >
       Return home
     </Link>
   </div>
 );
 
-const AppRoutes = () => {
+export default function AppRoutes() {
   return (
     <BrowserRouter>
       <Routes>
@@ -52,23 +74,62 @@ const AppRoutes = () => {
         </Route>
 
         <Route element={<ProtectedRoute requiredRole="user" />}>
-  <Route path="/dashboard" element={<MerchantLayout />}>
-    <Route index element={<MerchantDashboard />} />
-    <Route path="store-setup" element={<StoreSetupPage />} />
-    <Route path="products" element={<ProductsPage />} />
-    <Route path="orders" element={<OrdersPage />} />
-    <Route path="customers" element={<CustomersPage />} />
-  </Route>
-</Route>
+          <Route path="/dashboard" element={<MerchantLayout />}>
+            <Route index element={<MerchantDashboard />} />
+
+            <Route path="inventory" element={<InventoryPage />} />
+            <Route path="store-setup" element={<StoreSetupPage />} />
+            <Route path="store" element={<StoreSettingsPage />} />
+            <Route path="products" element={<ProductsPage />} />
+            <Route path="categories" element={<CategoriesPage />} />
+            <Route path="orders" element={<OrdersPage />} />
+            <Route path="customers" element={<CustomersPage />} />
+            <Route path="delivery" element={<DeliveryPage />} />
+            <Route path="payments" element={<PaymentsPage />} />
+            <Route path="analytics" element={<AnalyticsPage />} />
+
+            <Route
+              path="settings"
+              element={<Navigate to="/dashboard/store" replace />}
+            />
+          </Route>
+        </Route>
 
         <Route element={<ProtectedRoute requiredRole="platformAdmin" />}>
           <Route path="/admin" element={<AdminPage />} />
+        </Route>
+
+        <Route path="/store/:slug" element={<StorefrontLayout />}>
+          <Route index element={<StorefrontHomePage />} />
+
+          <Route
+            path="category/:categorySlug"
+            element={<StorefrontHomePage />}
+          />
+
+          <Route
+            path="products/:productSlug"
+            element={<StorefrontProductPage />}
+          />
+
+          <Route
+            path="cart"
+            element={<StorefrontCartPage />}
+          />
+
+          <Route
+            path="checkout"
+            element={<StorefrontCheckoutPage />}
+          />
+
+          <Route
+            path="payment/return"
+            element={<StorefrontPaymentReturnPage />}
+          />
         </Route>
 
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </BrowserRouter>
   );
-};
-
-export default AppRoutes;
+}

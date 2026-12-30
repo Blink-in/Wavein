@@ -1,16 +1,15 @@
-import mongoose from "mongoose";
 import Store from "../models/storeModel.js";
 import Product from "../models/productModel.js";
 import Category from "../models/categoryModel.js";
+import DeliverySettings from "../models/deliverySettingsModel.js";
 
-const getActiveStore = async (slug) => {
-  return Store.findOne({
+const getActiveStore = async (slug) =>
+  Store.findOne({
     slug: slug.toLowerCase(),
     status: "active",
   }).select(
     "name slug description logo themeSettings contactDetails currency createdAt"
   );
-};
 
 export const getPublicStore = async (req, res) => {
   try {
@@ -23,11 +22,10 @@ export const getPublicStore = async (req, res) => {
       });
     }
 
-    return res.status(200).json({
-      success: true,
-      store,
-    });
+    return res.status(200).json({ success: true, store });
   } catch (error) {
+    console.error("Get public store error:", error);
+
     return res.status(500).json({
       success: false,
       message: "Failed to retrieve store",
@@ -119,7 +117,7 @@ export const getPublicProducts = async (req, res) => {
 
     const products = await Product.find(filter)
       .select(
-        "name slug description price compareAtPrice images stockQuantity category isFeatured createdAt"
+        "name slug description price compareAtPrice images variants stockQuantity category isFeatured createdAt"
       )
       .populate({
         path: "category",
@@ -144,6 +142,8 @@ export const getPublicProducts = async (req, res) => {
       products,
     });
   } catch (error) {
+    console.error("Get public products error:", error);
+
     return res.status(500).json({
       success: false,
       message: "Failed to retrieve store products",
@@ -168,7 +168,7 @@ export const getPublicProduct = async (req, res) => {
       status: "published",
     })
       .select(
-        "name slug description price compareAtPrice images stockQuantity category isFeatured createdAt"
+        "name slug description price compareAtPrice images variants stockQuantity category isFeatured createdAt"
       )
       .populate({
         path: "category",
@@ -193,6 +193,8 @@ export const getPublicProduct = async (req, res) => {
       product,
     });
   } catch (error) {
+    console.error("Get public product error:", error);
+
     return res.status(500).json({
       success: false,
       message: "Failed to retrieve product",
@@ -224,9 +226,53 @@ export const getPublicCategories = async (req, res) => {
       categories,
     });
   } catch (error) {
+    console.error("Get public categories error:", error);
+
     return res.status(500).json({
       success: false,
       message: "Failed to retrieve categories",
+    });
+  }
+};
+export const getPublicDeliveryZones = async (req, res) => {
+  try {
+    const store = await Store.findOne({
+      slug: req.params.slug.toLowerCase(),
+      status: "active",
+    }).select("_id");
+
+    if (!store) {
+      return res.status(404).json({
+        success: false,
+        message: "Store not found or currently unavailable",
+      });
+    }
+
+    const settings = await DeliverySettings.findOne({
+      store: store._id,
+      isDeliveryEnabled: true,
+    }).select("zones");
+
+    const zones = (settings?.zones || [])
+      .filter((zone) => zone.isActive)
+      .map((zone) => ({
+        _id: zone._id,
+        name: zone.name,
+        states: zone.states,
+        cities: zone.cities,
+        fee: zone.fee,
+      }));
+
+    return res.status(200).json({
+      success: true,
+      zones,
+    });
+  } catch (error) {
+    console.error("Get public delivery zones error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Failed to retrieve delivery options",
     });
   }
 };

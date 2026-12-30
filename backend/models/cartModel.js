@@ -7,11 +7,14 @@ const cartItemSchema = new mongoose.Schema(
       ref: "Product",
       required: true,
     },
-
+    variantId: {
+      type: mongoose.Schema.Types.ObjectId,
+      default: null,
+    },
     quantity: {
       type: Number,
       required: true,
-      min: [1, "Quantity must be at least 1"],
+      min: 1,
       validate: {
         validator: Number.isInteger,
         message: "Quantity must be a whole number",
@@ -28,24 +31,20 @@ const cartSchema = new mongoose.Schema(
       ref: "Store",
       required: true,
     },
-
     user: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
       default: undefined,
     },
-
     guestTokenHash: {
       type: String,
       default: undefined,
       select: false,
     },
-
     items: {
       type: [cartItemSchema],
       default: [],
     },
-
     expiresAt: {
       type: Date,
       default: null,
@@ -74,10 +73,7 @@ cartSchema.index(
   }
 );
 
-cartSchema.index(
-  { expiresAt: 1 },
-  { expireAfterSeconds: 0 }
-);
+cartSchema.index({ expiresAt: 1 }, { expireAfterSeconds: 0 });
 
 const Cart = mongoose.model("Cart", cartSchema);
 

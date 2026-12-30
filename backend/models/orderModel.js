@@ -1,4 +1,3 @@
-
 import mongoose from "mongoose";
 
 const orderItemSchema = new mongoose.Schema(
@@ -7,6 +6,18 @@ const orderItemSchema = new mongoose.Schema(
       type: mongoose.Schema.Types.ObjectId,
       ref: "Product",
       required: true,
+    },
+    variantId: {
+      type: mongoose.Schema.Types.ObjectId,
+      default: null,
+    },
+    variantColour: {
+      type: String,
+      default: "",
+    },
+    variantColourCode: {
+      type: String,
+      default: "",
     },
     name: {
       type: String,
@@ -195,7 +206,7 @@ orderSchema.index({ store: 1, createdAt: -1 });
 orderSchema.index({ "customer.user": 1, createdAt: -1 });
 
 orderSchema.set("toJSON", {
-  transform: (doc, ret) => {
+  transform: (_doc, ret) => {
     delete ret.trackingTokenHash;
     delete ret.__v;
     return ret;

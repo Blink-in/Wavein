@@ -46,6 +46,11 @@ const storeSchema = new mongoose.Schema(
         type: String,
         default: "#FFFFFF",
       },
+      brandDisplay: {
+        type: String,
+        enum: ["logo_name", "logo_only", "name_only"],
+        default: "logo_name",
+      },
     },
 
     contactDetails: {

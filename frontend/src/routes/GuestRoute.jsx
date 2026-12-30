@@ -14,8 +14,8 @@ const GuestRoute = () => {
 
   if (!isInitialized) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#F5FAFE]">
-        <div className="h-10 w-10 animate-spin rounded-full border-4 border-[#DDF2FF] border-t-[#168CD9]" />
+      <div className="flex min-h-screen items-center justify-center bg-[#F8F4FA]">
+        <div className="h-10 w-10 animate-spin rounded-full border-4 border-[#E9DCED] border-t-[#76528B]" />
       </div>
     );
   }
