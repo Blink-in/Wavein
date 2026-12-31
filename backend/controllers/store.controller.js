@@ -204,6 +204,43 @@ export const updateMyStore = async (req, res, next) => {
       updates.description = updates.description.trim();
     }
 
+    if (updates.themeSettings !== undefined) {
+      const allowedPresets = ["plum", "ocean", "forest", "sunset", "rose"];
+      const theme = updates.themeSettings;
+
+      if (
+        !theme ||
+        typeof theme !== "object" ||
+        Array.isArray(theme) ||
+        !allowedPresets.includes(theme.themePreset)
+      ) {
+        return res.status(400).json({
+          success: false,
+          message: "Choose a valid storefront theme",
+        });
+      }
+
+      const colorFields = [
+        "primaryColor",
+        "secondaryColor",
+        "softColor",
+        "inkColor",
+      ];
+
+      if (
+        colorFields.some(
+          (field) =>
+            typeof theme[field] !== "string" ||
+            !/^#[0-9a-fA-F]{6}$/.test(theme[field])
+        )
+      ) {
+        return res.status(400).json({
+          success: false,
+          message: "Theme colors must use six-digit hex values",
+        });
+      }
+    }
+
     const store = await Store.findOneAndUpdate(
       { owner: req.user._id },
       { $set: updates },

@@ -32,6 +32,10 @@ import StorefrontProductPage from "../pages/storefront/StorefrontProductPage";
 import StorefrontCartPage from "../pages/storefront/StorefrontCartPage";
 import StorefrontCheckoutPage from "../pages/storefront/StorefrontCheckoutPage";
 import StorefrontPaymentReturnPage from "../pages/storefront/StorefrontPaymentReturnPage";
+import CustomerRegisterPage from "../pages/account/CustomerRegisterPage";
+import CustomerLoginPage from "../pages/account/CustomerLoginPage";
+import CustomerAccountPage from "../pages/account/CustomerAccountPage";
+import CustomerOrderDetailPage from "../pages/account/CustomerOrderDetailPage";
 
 const AdminPage = () => (
   <div className="min-h-screen bg-[#F8F4FA] p-8">
@@ -94,6 +98,21 @@ export default function AppRoutes() {
             />
           </Route>
         </Route>
+
+ 
+  <Route element={<GuestRoute />}>
+  <Route path="/account/register" element={<CustomerRegisterPage />} />
+  <Route path="/account/login" element={<CustomerLoginPage />} />
+  </Route>
+
+  <Route element={<ProtectedRoute requiredRole="user" />}>
+  <Route path="/account" element={<CustomerAccountPage />} />
+  <Route
+    path="/account/orders/:orderId"
+    element={<CustomerOrderDetailPage />}
+  />
+  </Route>
+
 
         <Route element={<ProtectedRoute requiredRole="platformAdmin" />}>
           <Route path="/admin" element={<AdminPage />} />

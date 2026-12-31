@@ -98,7 +98,7 @@ export default function StorefrontCartPage() {
       <div className="flex min-h-[55vh] items-center justify-center gap-2 text-sm text-[#88798E]">
         <LoaderCircle
           size={18}
-          className="animate-spin text-[#76528B]"
+          className="animate-spin text-[var(--store-primary)]"
         />
         Loading your cart...
       </div>
@@ -109,7 +109,7 @@ export default function StorefrontCartPage() {
     <main className="mx-auto max-w-[1100px] px-5 py-12 sm:px-8 lg:px-12">
       <Link
         to={`/store/${slug}`}
-        className="inline-flex items-center gap-2 text-sm font-semibold text-[#88798E] hover:text-[#76528B]"
+        className="inline-flex items-center gap-2 text-sm font-semibold text-[#88798E] hover:text-[var(--store-primary)]"
       >
         <ArrowLeft size={16} />
         Continue shopping
@@ -121,7 +121,7 @@ export default function StorefrontCartPage() {
             Your selection
           </p>
 
-          <h1 className="mt-2 text-3xl font-bold text-[#2D1A38]">
+          <h1 className="mt-2 text-3xl font-bold text-[var(--store-ink)]">
             Shopping cart
           </h1>
         </div>
@@ -144,7 +144,7 @@ export default function StorefrontCartPage() {
             className="mx-auto text-[#A596AA]"
           />
 
-          <h2 className="mt-4 text-lg font-bold text-[#2D1A38]">
+          <h2 className="mt-4 text-lg font-bold text-[var(--store-ink)]">
             Your cart is empty
           </h2>
 
@@ -154,7 +154,7 @@ export default function StorefrontCartPage() {
 
           <Link
             to={`/store/${slug}`}
-            className="mt-6 inline-flex rounded-xl bg-[#76528B] px-5 py-3 text-sm font-semibold text-white"
+            className="mt-6 inline-flex rounded-xl bg-[var(--store-primary)] px-5 py-3 text-sm font-semibold text-white"
           >
             Browse products
           </Link>
@@ -187,7 +187,7 @@ export default function StorefrontCartPage() {
                   <div className="min-w-0 flex-1">
                     <Link
                       to={`/store/${slug}/products/${item.product?.slug}`}
-                      className="text-sm font-bold text-[#2D1A38] hover:text-[#76528B]"
+                      className="text-sm font-bold text-[var(--store-ink)] hover:text-[var(--store-primary)]"
                     >
                       {item.product?.name}
                     </Link>
@@ -205,7 +205,7 @@ export default function StorefrontCartPage() {
                       </div>
                     )}
 
-                    <p className="mt-2 text-sm font-semibold text-[#76528B]">
+                    <p className="mt-2 text-sm font-semibold text-[var(--store-primary)]">
                       {money(item.unitPrice, store.currency)}
                     </p>
 
@@ -264,7 +264,7 @@ export default function StorefrontCartPage() {
                     </div>
                   </div>
 
-                  <p className="col-start-2 text-sm font-bold text-[#2D1A38] sm:col-start-auto sm:self-start">
+                  <p className="col-start-2 text-sm font-bold text-[var(--store-ink)] sm:col-start-auto sm:self-start">
                     {money(item.lineTotal, store.currency)}
                   </p>
                 </div>
@@ -273,13 +273,13 @@ export default function StorefrontCartPage() {
           </section>
 
           <aside className="h-fit rounded-2xl border border-[#EDE6F0] bg-[#FAF8FB] p-5">
-            <h2 className="text-base font-bold text-[#2D1A38]">
+            <h2 className="text-base font-bold text-[var(--store-ink)]">
               Order summary
             </h2>
 
             <div className="mt-5 flex justify-between text-sm text-[#88798E]">
               <span>Subtotal</span>
-              <span className="font-semibold text-[#2D1A38]">
+              <span className="font-semibold text-[var(--store-ink)]">
                 {money(cart.subtotal, store.currency)}
               </span>
             </div>
@@ -292,7 +292,7 @@ export default function StorefrontCartPage() {
 
             <Link
               to={`/store/${slug}/checkout`}
-              className={`flex h-12 w-full items-center justify-center rounded-xl bg-[#76528B] text-sm font-semibold text-white hover:bg-[#634276] ${
+              className={`flex h-12 w-full items-center justify-center rounded-xl bg-[var(--store-primary)] text-sm font-semibold text-white hover:bg-[var(--store-primary-dark)] ${
                 cart.items.some((item) => !item.available)
                   ? "pointer-events-none opacity-40"
                   : ""

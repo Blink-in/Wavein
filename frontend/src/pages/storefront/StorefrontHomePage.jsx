@@ -113,11 +113,11 @@ export default function StorefrontHomePage() {
 
   return (
     <main className="mx-auto max-w-[1440px] px-5 py-10 sm:px-8 lg:px-12">
-      <section className="rounded-3xl bg-[#F5EFF8] p-7 sm:p-10">
+      <section className="rounded-3xl bg-[var(--store-soft)] p-7 sm:p-10">
         <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#927DA0]">
           Welcome to
         </p>
-        <h1 className="mt-3 text-3xl font-bold text-[#2D1A38] sm:text-5xl">
+        <h1 className="mt-3 text-3xl font-bold text-[var(--store-ink)] sm:text-5xl">
           {store.name}
         </h1>
         <p className="mt-4 max-w-2xl text-sm leading-7 text-[#88798E]">
@@ -135,14 +135,14 @@ export default function StorefrontHomePage() {
             value={search}
             onChange={(event) => setSearch(event.target.value)}
             placeholder="Search products..."
-            className="h-11 w-full rounded-xl border border-[#E7DCEC] pl-10 pr-3 text-sm outline-none focus:border-[#76528B]"
+            className="h-11 w-full rounded-xl border border-[#E7DCEC] pl-10 pr-3 text-sm outline-none focus:border-[var(--store-primary)]"
           />
         </div>
 
         <select
           value={sort}
           onChange={(event) => setSort(event.target.value)}
-          className="h-11 rounded-xl border border-[#E7DCEC] bg-white px-3 text-sm outline-none focus:border-[#76528B]"
+          className="h-11 rounded-xl border border-[#E7DCEC] bg-white px-3 text-sm outline-none focus:border-[var(--store-primary)]"
         >
           <option value="newest">Newest first</option>
           <option value="oldest">Oldest first</option>
@@ -159,7 +159,7 @@ export default function StorefrontHomePage() {
             to={`/store/${slug}`}
             className={`rounded-full border px-4 py-2 text-xs font-semibold ${
               !categorySlug
-                ? "border-[#76528B] bg-[#76528B] text-white"
+                ? "border-[var(--store-primary)] bg-[var(--store-primary)] text-white"
                 : "border-[#E7DCEC] text-[#67596D]"
             }`}
           >
@@ -171,7 +171,7 @@ export default function StorefrontHomePage() {
               to={`/store/${slug}/category/${category.slug}`}
               className={`rounded-full border px-4 py-2 text-xs font-semibold ${
                 categorySlug === category.slug
-                  ? "border-[#76528B] bg-[#76528B] text-white"
+                  ? "border-[var(--store-primary)] bg-[var(--store-primary)] text-white"
                   : "border-[#E7DCEC] text-[#67596D]"
               }`}
             >
@@ -223,10 +223,10 @@ export default function StorefrontHomePage() {
                   )}
                 </div>
                 <div className="p-4 pb-2">
-                  <p className="text-sm font-bold text-[#2D1A38]">
+                  <p className="text-sm font-bold text-[var(--store-ink)]">
                     {product.name}
                   </p>
-                  <p className="mt-2 text-sm font-semibold text-[#76528B]">
+                  <p className="mt-2 text-sm font-semibold text-[var(--store-primary)]">
                     {money(product.price, store.currency)}
                   </p>
                 </div>
@@ -237,7 +237,7 @@ export default function StorefrontHomePage() {
                   type="button"
                   disabled={addingId === product._id}
                   onClick={(event) => addToCart(event, product)}
-                  className="flex h-10 flex-1 items-center justify-center gap-2 rounded-xl bg-[#76528B] text-xs font-bold text-white transition hover:bg-[#634276] disabled:opacity-60"
+                  className="flex h-10 flex-1 items-center justify-center gap-2 rounded-xl bg-[var(--store-primary)] text-xs font-bold text-white transition hover:bg-[var(--store-primary-dark)] disabled:opacity-60"
                 >
                   {addingId === product._id ? (
                     <LoaderCircle size={15} className="animate-spin" />
@@ -253,7 +253,7 @@ export default function StorefrontHomePage() {
 
                 <Link
                   to={`/store/${slug}/products/${product.slug}`}
-                  className="flex h-10 items-center rounded-xl border border-[#E7DCEC] px-3 text-xs font-semibold text-[#67596D] hover:border-[#76528B] hover:text-[#76528B]"
+                  className="flex h-10 items-center rounded-xl border border-[#E7DCEC] px-3 text-xs font-semibold text-[#67596D] hover:border-[var(--store-primary)] hover:text-[var(--store-primary)]"
                 >
                   Details
                 </Link>

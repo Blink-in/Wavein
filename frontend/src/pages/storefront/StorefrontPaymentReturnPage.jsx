@@ -48,7 +48,7 @@ export default function StorefrontPaymentReturnPage() {
   return (
     <main className="mx-auto max-w-xl px-5 py-24 text-center">
       {status === "loading" && (
-        <LoaderCircle size={34} className="mx-auto animate-spin text-[#76528B]" />
+        <LoaderCircle size={34} className="mx-auto animate-spin text-[var(--store-primary)]" />
       )}
       {status === "success" && (
         <CheckCircle2 size={38} className="mx-auto text-emerald-600" />
@@ -57,14 +57,14 @@ export default function StorefrontPaymentReturnPage() {
         <XCircle size={38} className="mx-auto text-red-600" />
       )}
 
-      <h1 className="mt-5 text-2xl font-bold text-[#2D1A38]">
+      <h1 className="mt-5 text-2xl font-bold text-[var(--store-ink)]">
         {status === "success" ? "Payment confirmed" : "Payment status"}
       </h1>
       <p className="mt-3 text-sm text-[#88798E]">{message}</p>
 
       <Link
         to={`/store/${slug}`}
-        className="mt-7 inline-flex rounded-xl bg-[#76528B] px-5 py-3 text-sm font-semibold text-white"
+        className="mt-7 inline-flex rounded-xl bg-[var(--store-primary)] px-5 py-3 text-sm font-semibold text-white"
       >
         Return to {store.name}
       </Link>

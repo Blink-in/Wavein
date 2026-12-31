@@ -204,7 +204,7 @@ export default function StorefrontProductPage() {
       <div className="flex min-h-[60vh] items-center justify-center gap-3 text-sm text-[#88798E]">
         <LoaderCircle
           size={21}
-          className="animate-spin text-[#76528B]"
+          className="animate-spin text-[var(--store-primary)]"
         />
         Loading product...
       </div>
@@ -214,11 +214,11 @@ export default function StorefrontProductPage() {
   if (error || !product) {
     return (
       <div className="mx-auto max-w-2xl px-5 py-24 text-center">
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#F0E6F4] text-[#76528B]">
+        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[var(--store-soft)] text-[var(--store-primary)]">
           <ShoppingBag size={29} />
         </div>
 
-        <h1 className="mt-6 text-2xl font-bold text-[#2D1A38]">
+        <h1 className="mt-6 text-2xl font-bold text-[var(--store-ink)]">
           Product unavailable
         </h1>
 
@@ -228,7 +228,7 @@ export default function StorefrontProductPage() {
 
         <Link
           to={`/store/${slug}`}
-          className="mt-7 inline-flex items-center gap-2 rounded-xl bg-[#76528B] px-5 py-3 text-sm font-semibold text-white hover:bg-[#634276]"
+          className="mt-7 inline-flex items-center gap-2 rounded-xl bg-[var(--store-primary)] px-5 py-3 text-sm font-semibold text-white hover:bg-[var(--store-primary-dark)]"
         >
           <ArrowLeft size={16} />
           Back to shop
@@ -241,7 +241,7 @@ export default function StorefrontProductPage() {
     <div className="mx-auto max-w-[1280px] px-5 py-10 sm:px-8 sm:py-14 lg:px-12">
       <Link
         to={`/store/${slug}`}
-        className="inline-flex items-center gap-2 text-sm font-semibold text-[#88798E] transition hover:text-[#76528B]"
+        className="inline-flex items-center gap-2 text-sm font-semibold text-[#88798E] transition hover:text-[var(--store-primary)]"
       >
         <ArrowLeft size={16} />
         Back to shop
@@ -284,7 +284,7 @@ export default function StorefrontProductPage() {
             )}
 
             {product.isFeatured && (
-              <span className="absolute left-4 top-4 rounded-full bg-white/95 px-4 py-2 text-[10px] font-bold uppercase tracking-wider text-[#76528B]">
+              <span className="absolute left-4 top-4 rounded-full bg-white/95 px-4 py-2 text-[10px] font-bold uppercase tracking-wider text-[var(--store-primary)]">
                 Featured product
               </span>
             )}
@@ -302,7 +302,7 @@ export default function StorefrontProductPage() {
                   }}
                   className={`h-20 w-20 overflow-hidden rounded-xl border-2 transition ${
                     selectedImage === index
-                      ? "border-[#76528B]"
+                      ? "border-[var(--store-primary)]"
                       : "border-transparent hover:border-[#DCCFE2]"
                   }`}
                   aria-label={`View product image ${index + 1}`}
@@ -322,7 +322,7 @@ export default function StorefrontProductPage() {
           <div className="flex flex-wrap items-center gap-2 text-xs text-[#A596AA]">
             <Link
               to={`/store/${slug}`}
-              className="hover:text-[#76528B]"
+              className="hover:text-[var(--store-primary)]"
             >
               Shop
             </Link>
@@ -345,12 +345,12 @@ export default function StorefrontProductPage() {
             </p>
           )}
 
-          <h1 className="mt-3 text-3xl font-bold leading-tight tracking-[-0.04em] text-[#2D1A38] sm:text-4xl lg:text-5xl">
+          <h1 className="mt-3 text-3xl font-bold leading-tight tracking-[-0.04em] text-[var(--store-ink)] sm:text-4xl lg:text-5xl">
             {product.name}
           </h1>
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
-            <span className="text-2xl font-bold text-[#76528B]">
+            <span className="text-2xl font-bold text-[var(--store-primary)]">
               {formatCurrency(product.price, store.currency)}
             </span>
 
@@ -363,7 +363,7 @@ export default function StorefrontProductPage() {
                   )}
                 </span>
 
-                <span className="rounded-full bg-[#F0E6F4] px-3 py-1 text-xs font-semibold text-[#76528B]">
+                <span className="rounded-full bg-[var(--store-soft)] px-3 py-1 text-xs font-semibold text-[var(--store-primary)]">
                   {Math.round(
                     ((product.compareAtPrice - product.price) /
                       product.compareAtPrice) *
@@ -378,7 +378,7 @@ export default function StorefrontProductPage() {
           {hasVariants && (
             <div className="mt-8">
               <div className="flex items-center justify-between gap-3">
-                <h2 className="text-sm font-bold text-[#2D1A38]">
+                <h2 className="text-sm font-bold text-[var(--store-ink)]">
                   Choose a colour
                 </h2>
 
@@ -389,7 +389,7 @@ export default function StorefrontProductPage() {
                 )}
 
                 {rotationImages.length > 1 && (
-                  <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full bg-white/95 px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-[#76528B] shadow-sm">
+                  <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full bg-white/95 px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-[var(--store-primary)] shadow-sm">
                     <MoveHorizontal size={14} />
                     Drag to rotate
                   </div>
@@ -404,7 +404,7 @@ export default function StorefrontProductPage() {
                       setRotationFrame(0);
                       setSelectedImage(0);
                     }}
-                    className="absolute right-4 top-4 flex h-9 items-center gap-1.5 rounded-full bg-white/95 px-3 text-[10px] font-bold uppercase tracking-wider text-[#76528B] shadow-sm"
+                    className="absolute right-4 top-4 flex h-9 items-center gap-1.5 rounded-full bg-white/95 px-3 text-[10px] font-bold uppercase tracking-wider text-[var(--store-primary)] shadow-sm"
                   >
                     <RotateCcw size={14} />
                     Reset
@@ -430,7 +430,7 @@ export default function StorefrontProductPage() {
                       title={`${variant.colour}${available ? "" : " - Out of stock"}`}
                       className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold transition ${
                         selected
-                          ? "border-[#76528B] bg-[#F7F1F9] text-[#634276]"
+                          ? "border-[var(--store-primary)] bg-[var(--store-soft)] text-[var(--store-primary-dark)]"
                           : "border-[#E7DCEC] bg-white text-[#67596D] hover:border-[#BCA9C8]"
                       } disabled:cursor-not-allowed disabled:opacity-40`}
                     >
@@ -475,7 +475,7 @@ export default function StorefrontProductPage() {
           <div className="my-8 border-t border-[#EDE6F0]" />
 
           <div>
-            <h2 className="text-sm font-bold text-[#2D1A38]">
+            <h2 className="text-sm font-bold text-[var(--store-ink)]">
               Product description
             </h2>
 
@@ -495,13 +495,13 @@ export default function StorefrontProductPage() {
                 onClick={() =>
                   setQuantity((current) => current - 1)
                 }
-                className="p-2 text-[#67596D] transition hover:text-[#76528B] disabled:opacity-30"
+                className="p-2 text-[#67596D] transition hover:text-[var(--store-primary)] disabled:opacity-30"
                 aria-label="Decrease quantity"
               >
                 <Minus size={16} />
               </button>
 
-              <span className="text-sm font-bold tabular-nums text-[#2D1A38]">
+              <span className="text-sm font-bold tabular-nums text-[var(--store-ink)]">
                 {quantity}
               </span>
 
@@ -511,7 +511,7 @@ export default function StorefrontProductPage() {
                 onClick={() =>
                   setQuantity((current) => current + 1)
                 }
-                className="p-2 text-[#67596D] transition hover:text-[#76528B] disabled:opacity-30"
+                className="p-2 text-[#67596D] transition hover:text-[var(--store-primary)] disabled:opacity-30"
                 aria-label="Increase quantity"
               >
                 <Plus size={16} />
@@ -522,7 +522,7 @@ export default function StorefrontProductPage() {
               type="button"
               disabled={adding || !inStock}
               onClick={addToCart}
-              className="flex h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-[#76528B] px-6 text-sm font-semibold text-white transition hover:bg-[#634276] disabled:cursor-not-allowed disabled:opacity-50"
+              className="flex h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-[var(--store-primary)] px-6 text-sm font-semibold text-white transition hover:bg-[var(--store-primary-dark)] disabled:cursor-not-allowed disabled:opacity-50"
             >
               {adding ? (
                 <LoaderCircle size={17} className="animate-spin" />

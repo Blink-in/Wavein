@@ -19,6 +19,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 import productUploadRoutes from "./routes/productUpload.routes.js";
 import productVariantRoutes from "./routes/productVariant.routes.js";
+import customerAccountRoutes from "./routes/customerAccount.routes.js";
 
 import { connectDB } from "./config/db.js";
 import {notFound} from "./middleware/notFound.middleware.js";
@@ -94,6 +95,7 @@ app.use("/api/categories", categoryRoutes);
 app.use("/api/products", productRoutes);
 app.use("/api/products", productUploadRoutes);
 app.use("/api/products", productVariantRoutes);
+app.use("/api/customer-account", customerAccountRoutes);
 
 app.use("/api/storefront", storefrontRoutes);
 app.use("/api/storefront", cartRoutes);

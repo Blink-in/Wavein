@@ -18,10 +18,54 @@ const initialForm = {
   description: "",
   logo: "",
   brandDisplay: "logo_name",
+  themePreset: "plum",
   email: "",
   phone: "",
   address: "",
 };
+
+const themePresets = [
+  {
+    id: "plum",
+    label: "Classic Plum",
+    primaryColor: "#76528B",
+    secondaryColor: "#FFFFFF",
+    softColor: "#F0E6F4",
+    inkColor: "#2D1A38",
+  },
+  {
+    id: "ocean",
+    label: "Ocean Blue",
+    primaryColor: "#2563EB",
+    secondaryColor: "#FFFFFF",
+    softColor: "#EFF6FF",
+    inkColor: "#172554",
+  },
+  {
+    id: "forest",
+    label: "Forest Green",
+    primaryColor: "#15803D",
+    secondaryColor: "#FFFFFF",
+    softColor: "#ECFDF3",
+    inkColor: "#052E16",
+  },
+  {
+    id: "sunset",
+    label: "Sunset Orange",
+    primaryColor: "#EA580C",
+    secondaryColor: "#FFFFFF",
+    softColor: "#FFF7ED",
+    inkColor: "#431407",
+  },
+  {
+    id: "rose",
+    label: "Rose Pink",
+    primaryColor: "#DB2777",
+    secondaryColor: "#FFFFFF",
+    softColor: "#FDF2F8",
+    inkColor: "#500724",
+  },
+];
 
 export default function StoreSettingsPage() {
   const [form, setForm] = useState(initialForm);
@@ -48,6 +92,8 @@ export default function StoreSettingsPage() {
         logo: data.logo || "",
         brandDisplay:
           data.themeSettings?.brandDisplay || "logo_name",
+        themePreset:
+          data.themeSettings?.themePreset || "plum",
         email: data.contactDetails?.email || "",
         phone: data.contactDetails?.phone || "",
         address: data.contactDetails?.address || "",
@@ -154,6 +200,11 @@ export default function StoreSettingsPage() {
     setSaving(true);
 
     try {
+      const selectedTheme =
+        themePresets.find(
+          (theme) => theme.id === form.themePreset
+        ) || themePresets[0];
+
       const response = await api.patch("/stores/my-store", {
         name: form.name.trim(),
         description: form.description.trim(),
@@ -161,6 +212,11 @@ export default function StoreSettingsPage() {
         themeSettings: {
           ...(store?.themeSettings || {}),
           brandDisplay: form.brandDisplay,
+          themePreset: selectedTheme.id,
+          primaryColor: selectedTheme.primaryColor,
+          secondaryColor: selectedTheme.secondaryColor,
+          softColor: selectedTheme.softColor,
+          inkColor: selectedTheme.inkColor,
         },
         contactDetails: {
           email: form.email.trim(),
@@ -400,6 +456,43 @@ export default function StoreSettingsPage() {
                   disabled={uploadingLogo}
                   className="sr-only"
                 />
+              </div>
+            </div>
+
+            <div>
+              <p className="mb-3 text-sm font-semibold text-[#67596D]">
+                Storefront theme
+              </p>
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+                {themePresets.map((theme) => (
+                  <button
+                    key={theme.id}
+                    type="button"
+                    onClick={() =>
+                      setForm((current) => ({
+                        ...current,
+                        themePreset: theme.id,
+                      }))
+                    }
+                    className={`rounded-xl border p-3 text-left transition ${
+                      form.themePreset === theme.id
+                        ? "border-[#76528B] bg-[#F7F1F9] shadow-sm"
+                        : "border-[#E7DCEC] bg-white hover:border-[#BCA9C8]"
+                    }`}
+                  >
+                    <span
+                      className="mb-3 block h-8 w-full rounded-lg"
+                      style={{ background: theme.primaryColor }}
+                    />
+                    <span className="block text-xs font-bold text-[#2D1A38]">
+                      {theme.label}
+                    </span>
+                    <span
+                      className="mt-2 block h-3 w-full rounded-full"
+                      style={{ background: theme.softColor }}
+                    />
+                  </button>
+                ))}
               </div>
             </div>
           </div>

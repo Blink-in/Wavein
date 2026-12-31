@@ -38,13 +38,26 @@ const storeSchema = new mongoose.Schema(
     },
 
     themeSettings: {
+      themePreset: {
+        type: String,
+        enum: ["plum", "ocean", "forest", "sunset", "rose"],
+        default: "plum",
+      },
       primaryColor: {
         type: String,
-        default: "#118961",
+        default: "#76528B",
       },
       secondaryColor: {
         type: String,
         default: "#FFFFFF",
+      },
+      softColor: {
+        type: String,
+        default: "#F0E6F4",
+      },
+      inkColor: {
+        type: String,
+        default: "#2D1A38",
       },
       brandDisplay: {
         type: String,

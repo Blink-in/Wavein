@@ -19,6 +19,12 @@ export default function StorefrontLayout() {
   const [cartCount, setCartCount] = useState(0);
   const [cartBump, setCartBump] = useState(false);
   const cartButtonRef = useRef(null);
+  const theme = {
+    primary: store?.themeSettings?.primaryColor || "#76528B",
+    secondary: store?.themeSettings?.secondaryColor || "#FFFFFF",
+    soft: store?.themeSettings?.softColor || "#F0E6F4",
+    ink: store?.themeSettings?.inkColor || "#2D1A38",
+  };
 
   const loadCartCount = useCallback(async () => {
     try {
@@ -84,7 +90,7 @@ export default function StorefrontLayout() {
 
       const flyingItem = document.createElement("div");
       flyingItem.className =
-        "pointer-events-none fixed z-[100] overflow-hidden rounded-xl border-2 border-white bg-[#F0E6F4] shadow-xl";
+        "pointer-events-none fixed z-[100] overflow-hidden rounded-xl border-2 border-white bg-[var(--store-soft)] shadow-xl";
       flyingItem.style.left = `${sourceRect.left + sourceRect.width / 2 - 28}px`;
       flyingItem.style.top = `${sourceRect.top + sourceRect.height / 2 - 28}px`;
       flyingItem.style.width = "56px";
@@ -98,7 +104,7 @@ export default function StorefrontLayout() {
         flyingItem.appendChild(image);
       } else {
         flyingItem.innerHTML =
-          '<div style="display:grid;place-items:center;height:100%;font-size:24px;color:#76528B">w</div>';
+          '<div style="display:grid;place-items:center;height:100%;font-size:24px;color:var(--store-primary)">w</div>';
       }
 
       document.body.appendChild(flyingItem);
@@ -143,7 +149,7 @@ export default function StorefrontLayout() {
       <div className="flex min-h-screen items-center justify-center gap-3 text-sm text-[#88798E]">
         <LoaderCircle
           size={21}
-          className="animate-spin text-[#76528B]"
+          className="animate-spin text-[var(--store-primary)]"
         />
         Loading store...
       </div>
@@ -153,7 +159,7 @@ export default function StorefrontLayout() {
   if (error || !store) {
     return (
       <main className="flex min-h-screen flex-col items-center justify-center px-5 text-center">
-        <h1 className="text-3xl font-bold text-[#2D1A38]">
+        <h1 className="text-3xl font-bold text-[var(--store-ink)]">
           Store unavailable
         </h1>
 
@@ -163,7 +169,7 @@ export default function StorefrontLayout() {
 
         <Link
           to="/"
-          className="mt-6 rounded-xl bg-[#76528B] px-5 py-3 text-sm font-semibold text-white"
+          className="mt-6 rounded-xl bg-[var(--store-primary)] px-5 py-3 text-sm font-semibold text-white"
         >
           Return to Wavebuy
         </Link>
@@ -172,7 +178,16 @@ export default function StorefrontLayout() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FFFEFF]">
+    <div
+      className="min-h-screen bg-[#FFFEFF]"
+      style={{
+        "--store-primary": theme.primary,
+        "--store-primary-dark": `color-mix(in srgb, ${theme.primary} 82%, #000)`,
+        "--store-secondary": theme.secondary,
+        "--store-soft": theme.soft,
+        "--store-ink": theme.ink,
+      }}
+    >
       <header className="sticky top-0 z-40 border-b border-[#EDE6F0] bg-white/95 backdrop-blur">
         <div className="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
           <Link
@@ -187,13 +202,13 @@ export default function StorefrontLayout() {
                 className="h-18 w-18 shrink-0 rounded-xl object-contain"
               />
             ) : store.themeSettings?.brandDisplay !== "name_only" ? (
-              <span className="flex h-18 w-18 shrink-0 items-center justify-center rounded-xl bg-[#F0E6F4] text-sm font-bold text-[#76528B]">
+              <span className="flex h-18 w-18 shrink-0 items-center justify-center rounded-xl bg-[var(--store-soft)] text-sm font-bold text-[var(--store-primary)]">
                 {store.name?.charAt(0)?.toUpperCase()}
               </span>
             ) : null}
 
             {store.themeSettings?.brandDisplay !== "logo_only" && (
-              <span className="truncate text-base font-bold tracking-tight text-[#2D1A38]">
+              <span className="truncate text-base font-bold tracking-tight text-[var(--store-ink)]">
                 {store.name}
               </span>
             )}
@@ -202,13 +217,13 @@ export default function StorefrontLayout() {
           <Link
             ref={cartButtonRef}
             to={`/store/${slug}/cart`}
-            className="inline-flex h-10 items-center gap-2 rounded-xl border border-[#E7DCEC] px-4 text-sm font-semibold text-[#67596D] transition hover:border-[#76528B] hover:text-[#76528B]"
+            className="inline-flex h-10 items-center gap-2 rounded-xl border border-[#E7DCEC] px-4 text-sm font-semibold text-[#67596D] transition hover:border-[var(--store-primary)] hover:text-[var(--store-primary)]"
           >
             <ShoppingBag size={17} />
             <span className="hidden sm:inline">Cart</span>
             {cartCount > 0 && (
               <span
-                className={`flex h-5 min-w-5 items-center justify-center rounded-full bg-[#76528B] px-1 text-[10px] font-bold text-white ${
+                className={`flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--store-primary)] px-1 text-[10px] font-bold text-white ${
                   cartBump ? "cart-count-bump" : ""
                 }`}
               >

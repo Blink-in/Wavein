@@ -92,12 +92,12 @@ export default function StorefrontCheckoutPage() {
   if (!cart?.items?.length) {
     return (
       <main className="mx-auto max-w-xl px-5 py-20 text-center">
-        <h1 className="text-2xl font-bold text-[#2D1A38]">
+        <h1 className="text-2xl font-bold text-[var(--store-ink)]">
           Your cart is empty
         </h1>
         <Link
           to={`/store/${slug}`}
-          className="mt-6 inline-flex rounded-xl bg-[#76528B] px-5 py-3 text-sm font-semibold text-white"
+          className="mt-6 inline-flex rounded-xl bg-[var(--store-primary)] px-5 py-3 text-sm font-semibold text-white"
         >
           Continue shopping
         </Link>
@@ -107,7 +107,7 @@ export default function StorefrontCheckoutPage() {
 
   return (
     <main className="mx-auto max-w-4xl px-5 py-12 sm:px-8">
-      <h1 className="text-3xl font-bold text-[#2D1A38]">Checkout</h1>
+      <h1 className="text-3xl font-bold text-[var(--store-ink)]">Checkout</h1>
       <p className="mt-2 text-sm text-[#88798E]">
         Complete your details to place your order.
       </p>
@@ -120,7 +120,7 @@ export default function StorefrontCheckoutPage() {
 
       <form onSubmit={submit} className="mt-8 grid gap-6 lg:grid-cols-2">
         <section className="space-y-4 rounded-2xl border border-[#E7DCEC] bg-white p-5">
-          <h2 className="font-bold text-[#2D1A38]">Customer details</h2>
+          <h2 className="font-bold text-[var(--store-ink)]">Customer details</h2>
           {[
             ["name", "Full name"],
             ["email", "Email address"],
@@ -140,14 +140,14 @@ export default function StorefrontCheckoutPage() {
                     [name]: event.target.value,
                   }))
                 }
-                className="h-11 w-full rounded-xl border border-[#E7DCEC] px-3 text-sm outline-none focus:border-[#76528B]"
+                className="h-11 w-full rounded-xl border border-[#E7DCEC] px-3 text-sm outline-none focus:border-[var(--store-primary)]"
               />
             </label>
           ))}
         </section>
 
         <section className="space-y-4 rounded-2xl border border-[#E7DCEC] bg-white p-5">
-          <h2 className="font-bold text-[#2D1A38]">Shipping address</h2>
+          <h2 className="font-bold text-[var(--store-ink)]">Shipping address</h2>
           {[
             ["fullName", "Full name"],
             ["phone", "Phone number"],
@@ -171,19 +171,19 @@ export default function StorefrontCheckoutPage() {
                     [name]: event.target.value,
                   }))
                 }
-                className="h-11 w-full rounded-xl border border-[#E7DCEC] px-3 text-sm outline-none focus:border-[#76528B]"
+                className="h-11 w-full rounded-xl border border-[#E7DCEC] px-3 text-sm outline-none focus:border-[var(--store-primary)]"
               />
             </label>
           ))}
         </section>
 
         <section className="space-y-4 rounded-2xl border border-[#E7DCEC] bg-white p-5 lg:col-span-2">
-          <h2 className="font-bold text-[#2D1A38]">Delivery zone</h2>
+          <h2 className="font-bold text-[var(--store-ink)]">Delivery zone</h2>
           <select
             required
             value={zoneId}
             onChange={(event) => setZoneId(event.target.value)}
-            className="h-11 w-full rounded-xl border border-[#E7DCEC] bg-white px-3 text-sm outline-none focus:border-[#76528B]"
+            className="h-11 w-full rounded-xl border border-[#E7DCEC] bg-white px-3 text-sm outline-none focus:border-[var(--store-primary)]"
           >
             <option value="">Select delivery zone</option>
             {zones.map((zone) => (
@@ -196,7 +196,7 @@ export default function StorefrontCheckoutPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#76528B] text-sm font-semibold text-white disabled:opacity-60"
+            className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[var(--store-primary)] text-sm font-semibold text-white disabled:opacity-60"
           >
             {submitting && <LoaderCircle size={17} className="animate-spin" />}
             {submitting ? "Processing..." : "Place order and pay"}
